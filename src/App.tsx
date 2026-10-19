@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import AcademicLayout from './layouts/AcademicLayout'
 import Inicio from './pages/inicio/Inicio'
 import Servicios from './pages/servicios/Servicios'
@@ -10,6 +10,7 @@ import AuthDialog, { type AuthMode } from './components/auth/AuthDialog'
 import { navigationItems } from './components/navigation/navigation'
 import './App.css'
 import SpeechReaderPanel from './components/accessibility/SpeechReaderPanel'
+import VoiceAssistant from './components/accessibility/VoiceAssistant'
 
 const pages = {
   inicio: Inicio,
@@ -66,15 +67,20 @@ export default function App() {
     return () => document.removeEventListener('click', handleHomeLink)
   }, [])
 
-  function closeAuth() {
+  const closeAuth = useCallback(() => {
     setAuthMode(null)
     window.location.hash = returnPage.current
     requestAnimationFrame(() => document.querySelector<HTMLElement>('.profile-trigger, .navigation-link[href="#iniciar-sesion"]')?.focus({ preventScroll: true }))
-  }
+  }, [])
+
+  useEffect(() => {
+    document.addEventListener('my-university:close-auth', closeAuth)
+    return () => document.removeEventListener('my-university:close-auth', closeAuth)
+  }, [closeAuth])
 
   useEffect(() => {
     if (user && authMode) closeAuth()
-  }, [user, authMode])
+  }, [user, authMode, closeAuth])
 
   const Page = pages[currentPage]
   const pageLabel = currentPage === 'portal' ? 'Portal del estudiante' : currentPage === 'biblioteca' ? 'Biblioteca y recursos' : navigationItems.find((item) => item.id === currentPage)!.label
@@ -86,6 +92,7 @@ export default function App() {
       </AcademicLayout>
       {authMode && <AuthDialog key={authMode} mode={authMode} onDismiss={closeAuth} />}
       <SpeechReaderPanel />
+      <VoiceAssistant authMode={authMode} />
     </>
   )
 }

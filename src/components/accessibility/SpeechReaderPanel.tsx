@@ -12,7 +12,11 @@ export default function SpeechReaderPanel() {
   const { withoutFocusAnnouncement, activate, announcePanelFocus, enabled, toggle } = reader
 
   const close = useCallback(() => {
-    withoutFocusAnnouncement(() => dialogRef.current?.close())
+    withoutFocusAnnouncement(() => {
+      dialogRef.current?.close()
+      const target = previousFocus.current?.isConnected ? previousFocus.current : document.getElementById('contenido-principal')
+      target?.focus({ preventScroll: true })
+    })
     setOpen(false)
   }, [withoutFocusAnnouncement])
 
@@ -54,9 +58,9 @@ export default function SpeechReaderPanel() {
       </button>
       <span id="speech-shortcut-help" className="screen-reader-only">Alt, Mayúsculas y L abre el panel y activa la lectura. Si el panel está abierto, lo cierra y mantiene la voz activada. Si está cerrado con la voz activada, desactiva la lectura sin abrirlo. Otra pulsación vuelve a abrirlo y activarla. También puedes abrir este panel con el botón lateral. Usa Tab para recorrer sus controles y Escape para cerrar.</span>
       <dialog ref={dialogRef} id="speech-reader-panel" className="speech-reader-panel" data-speech-controls aria-modal="true" aria-labelledby="speech-panel-title" aria-describedby="speech-shortcut-help" onCancel={(event) => { event.preventDefault(); close() }} onClose={() => {
+        // A queued close event must not steal focus after the panel has reopened.
+        if (dialogRef.current?.open) return
         setOpen(false)
-        const target = previousFocus.current?.isConnected ? previousFocus.current : document.getElementById('contenido-principal')
-        withoutFocusAnnouncement(() => target?.focus({ preventScroll: true }))
       }} onClick={(event) => {
         if (event.target !== event.currentTarget) return
         const bounds = event.currentTarget.getBoundingClientRect()

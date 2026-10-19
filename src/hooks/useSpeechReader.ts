@@ -18,6 +18,7 @@ export function useSpeechReader() {
   const [voiceLabel, setVoiceLabel] = useState('Voz en espa\u00f1ol del navegador')
   const [error, setError] = useState('')
   const enabledRef = useRef(false)
+  const assistantAudio = useRef(false)
   const voiceRef = useRef<SpeechSynthesisVoice | null>(null)
   const rateRef = useRef(rate)
   const generation = useRef(0)
@@ -49,8 +50,17 @@ export function useSpeechReader() {
     cancelPlayback()
   }, [cancelPlayback])
 
+  useEffect(() => {
+    const handle = (event: Event) => {
+      assistantAudio.current = (event as CustomEvent<boolean>).detail === true
+      if (assistantAudio.current) stop()
+    }
+    document.addEventListener('my-university:assistant-audio', handle)
+    return () => document.removeEventListener('my-university:assistant-audio', handle)
+  }, [stop])
+
   const speak = useCallback((text: string, deduplicate = false, preservePaused = false) => {
-    if (!supported || !enabledRef.current || document.hidden || !text.trim()) return
+    if (!supported || !enabledRef.current || assistantAudio.current || document.hidden || !text.trim()) return
     const normalized = text.toLocaleLowerCase('es').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
     const previous = lastAnnouncement.current
     if (deduplicate && Date.now() - previous.time < 2200 && (previous.text.includes(normalized) || normalized.includes(previous.text)) && previous.text) return

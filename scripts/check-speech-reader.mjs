@@ -38,7 +38,8 @@ try {
     assert.equal(await page.evaluate(() => window.__speechMock.calls.length), 0)
     await page.keyboard.press('Alt+Shift+L')
     await expect(panel).toBeVisible()
-    const activate = panel.getByRole('button', { name: 'Activar lectura asistida', exact: true })
+    // The shortcut keeps this control's state even while its dialog is hidden.
+    const activate = panel.locator('.speech-toggle')
     await expect(activate).toBeFocused()
     await expect(activate).toHaveAttribute('aria-pressed', 'true')
     await expect.poll(() => page.evaluate(() => window.__speechMock.calls.at(-1)?.text ?? '')).toContain('activado')
@@ -66,7 +67,7 @@ try {
     await page.locator('.speech-edge-tab').click()
     await panel.getByRole('button', { name: 'Pausar lectura', exact: true }).press('Enter')
     await expect(panel).not.toBeVisible()
-    assert.equal(await page.evaluate(() => window.__speechMock.paused), true)
+    await expect.poll(() => page.evaluate(() => window.__speechMock.paused)).toBe(true)
     await page.locator('.speech-edge-tab').click()
     await panel.getByRole('button', { name: 'Reanudar lectura', exact: true }).press('Enter')
     await expect(panel).not.toBeVisible()

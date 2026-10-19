@@ -1,0 +1,6 @@
+project_id = "my-university"
+
+[functions.voice-assistant]
+# Public navigation is allowed before login; authenticated JWTs are verified by the handler.
+verify_jwt = false
+
