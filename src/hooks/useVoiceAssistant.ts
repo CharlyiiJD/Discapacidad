@@ -2,8 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useAuth } from '../context/auth-context'
 import { commandConfirmation, interpretLocalCommand, type LocalCommandState } from '../lib/local-assistant'
 import { applyFieldValue, currentAssistantPage, executeAssistantAction } from '../lib/assistant-actions'
+import { requestAssistant } from '../lib/assistant-api'
 import { useAssistantVoice } from './useAssistantVoice'
-import type { AssistantAction } from '../../supabase/functions/_shared/assistant-contract'
+import type { AssistantAction, AssistantMessage } from '../../supabase/functions/_shared/assistant-contract'
 
 type FillAction = Extract<AssistantAction, { name: 'fill_form_field' }>
 const sensitive = /(?:sk-[a-zA-Z0-9_-]{12,}|eyJ[a-zA-Z0-9_-]+\.[a-zA-Z0-9_-]+\.|(?:contrase[nñ]a|clave(?: de acceso)?|password|c[oó]digo de (?:autenticaci[oó]n|verificaci[oó]n))\s*(?:es|con|:|=)\s*\S+)/i
@@ -20,6 +21,7 @@ export function useVoiceAssistant() {
   const routes = useRef<string[]>([currentAssistantPage()])
   const goingBack = useRef(false)
   const commandState = useRef<LocalCommandState>({})
+  const history = useRef<AssistantMessage[]>([])
   const sendRef = useRef<(text: string) => void>(() => {})
   const voice = useAssistantVoice((text) => sendRef.current(text))
   const { speak, stopListening, stopSpeaking, clearError, setVoiceMuted, startListening } = voice
@@ -34,6 +36,7 @@ export function useVoiceAssistant() {
     setBusy(false)
     pending.current = null
     commandState.current = {}
+    history.current = []
     stopListening()
     stopSpeaking()
   }, [stopListening, stopSpeaking])
@@ -76,12 +79,13 @@ export function useVoiceAssistant() {
     setBusy(true)
     try {
       const interpreted = interpretLocalCommand(text, currentAssistantPage(), commandState.current)
-      const action = interpreted.reply.action
+      let reply = interpreted.reply
+      const local = reply.action
       // Stop commands always work, even while a field awaits confirmation.
-      if (action?.name === 'stop_listening') { cancel(); announce('Micrófono desactivado.'); return }
-      if (action?.name === 'stop_speaking') { stopSpeaking(); announce('Voz detenida.', false); return }
-      if (action?.name === 'mute_voice') { setVoiceMuted(true); announce('Respuestas habladas desactivadas.', false); return }
-      if (action?.name === 'unmute_voice') { setVoiceMuted(false); announce('Respuestas habladas activadas.'); return }
+      if (local?.name === 'stop_listening') { cancel(); announce('Micrófono desactivado.'); return }
+      if (local?.name === 'stop_speaking') { stopSpeaking(); announce('Voz detenida.', false); return }
+      if (local?.name === 'mute_voice') { setVoiceMuted(true); announce('Respuestas habladas desactivadas.', false); return }
+      if (local?.name === 'unmute_voice') { setVoiceMuted(false); announce('Respuestas habladas activadas.'); return }
       if (pending.current) {
         const confirmation = commandConfirmation(text)
         if (confirmation === true) { const outcome = applyFieldValue(pending.current); pending.current = null; announce(outcome.text) }
@@ -90,6 +94,25 @@ export function useVoiceAssistant() {
         return
       }
       commandState.current = interpreted.state
+      const userMessage: AssistantMessage = { role: 'user', content: text }
+      if (interpreted.unrecognized) {
+        // Free-form phrases the local patterns miss go to the voice-assistant function.
+        // If it is unavailable, keep the local hint so the user still gets guidance.
+        try {
+          reply = await requestAssistant([...history.current, userMessage].slice(-12), currentAssistantPage(), request.signal)
+        } catch (failure) {
+          if (request.signal.aborted) throw failure
+          console.warn('voice-assistant no disponible:', failure)
+        }
+        request.signal.throwIfAborted()
+      }
+      if (reply.message) history.current = [...history.current, userMessage, { role: 'assistant' as const, content: reply.message.slice(0, 1600) }].slice(-10)
+      else history.current = [...history.current, userMessage].slice(-10)
+      const action = reply.action
+      if (action?.name === 'stop_listening') { cancel(); announce('Micrófono desactivado.'); return }
+      if (action?.name === 'stop_speaking') { stopSpeaking(); announce('Voz detenida.', false); return }
+      if (action?.name === 'mute_voice') { setVoiceMuted(true); announce('Respuestas habladas desactivadas.', false); return }
+      if (action?.name === 'unmute_voice') { setVoiceMuted(false); announce('Respuestas habladas activadas.'); return }
       if (action?.name === 'fill_form_field') {
         pending.current = action
         announce(`Propongo completar el campo con: ${action.arguments.value}. Activa el micrófono y di confirmar dato o no. No enviaré el formulario.`)
@@ -101,16 +124,15 @@ export function useVoiceAssistant() {
         await signOut()
         if (!request.signal.aborted) announce('Tu sesión se ha cerrado correctamente.')
       } else if (action) {
-        actionNavigation.current = ['navigate_to_page', 'open_academic_section', 'open_registration', 'open_login', 'close_auth_dialog', 'focus_form_field', 'next_form_field', 'previous_form_field', 'go_back'].includes(action.name)
+        actionNavigation.current = ['navigate_to_page', 'navigate_to_section', 'open_academic_section', 'get_student_courses', 'get_student_grades', 'get_student_schedule', 'get_student_credits', 'get_enrollment_status', 'open_registration', 'open_login', 'close_auth_dialog', 'focus_form_field', 'next_form_field', 'previous_form_field', 'go_back'].includes(action.name)
         const outcome = await executeAssistantAction(action, user?.id, request.signal, () => {
           if (routes.current.length < 2) return null
           routes.current.pop(); goingBack.current = true
           return routes.current.at(-1) ?? null
         })
         request.signal.throwIfAborted()
-        if (outcome.followUp) commandState.current = outcome.followUp
         announce(outcome.text)
-      } else announce(interpreted.reply.message)
+      } else announce(reply.message)
     } catch (failure) {
       if (!request.signal.aborted) {
         const message = failure instanceof Error ? failure.message : 'No se pudo completar la instrucción. Inténtalo nuevamente.'

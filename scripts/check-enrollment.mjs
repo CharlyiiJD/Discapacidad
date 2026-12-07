@@ -64,7 +64,8 @@ try {
         const filter = url.searchParams.get('curso_id')
         assert.ok(filter?.startsWith('in.('))
         await route.fulfill({ json: schedules.filter((item) => filter.includes(item.curso_id)) })
-      } else throw new Error(`Tabla inesperada: ${table}`)
+      } else if (table === 'comunicados') await route.fulfill({ json: [] })
+      else throw new Error(`Tabla inesperada: ${table}`)
     })
     const page = await context.newPage()
     const errors = []
@@ -72,7 +73,7 @@ try {
     await page.goto('http://127.0.0.1:5173/#servicios', { waitUntil: 'networkidle' })
     await page.locator('.navigation-link[href="#iniciar-sesion"]').click()
     const login = page.getByRole('dialog', { name: 'Iniciar sesión', exact: true })
-    await login.getByLabel('Correo electrónico', { exact: true }).fill(user.email)
+    await login.getByLabel('Correo institucional', { exact: true }).fill(user.email)
     await login.getByLabel('Contraseña', { exact: true }).fill('password-de-prueba')
     await login.getByRole('button', { name: 'Iniciar sesión', exact: true }).click()
     await expect(page.locator('#auth-dialog')).toHaveCount(0)

@@ -5,6 +5,11 @@ import Servicios from './pages/servicios/Servicios'
 import Accesibilidad from './pages/accesibilidad/Accesibilidad'
 import PortalEstudiante from './pages/portal/PortalEstudiante'
 import Biblioteca from './pages/biblioteca/Biblioteca'
+import Comunicados from './pages/comunicados/Comunicados'
+import Orientacion from './pages/orientacion/Orientacion'
+import Barreras from './pages/barreras/Barreras'
+import Ajustes from './pages/ajustes/Ajustes'
+import PhishingAlerts from './components/comunicados/PhishingAlerts'
 import { useAuth } from './context/auth-context'
 import AuthDialog, { type AuthMode } from './components/auth/AuthDialog'
 import { navigationItems } from './components/navigation/navigation'
@@ -18,6 +23,18 @@ const pages = {
   accesibilidad: Accesibilidad,
   portal: PortalEstudiante,
   biblioteca: Biblioteca,
+  comunicados: Comunicados,
+  orientacion: Orientacion,
+  barreras: Barreras,
+  ajustes: Ajustes,
+}
+
+const extraLabels: Partial<Record<keyof typeof pages, string>> = {
+  portal: 'Portal del estudiante',
+  biblioteca: 'Biblioteca y recursos',
+  orientacion: 'Orientación en el campus',
+  barreras: 'Reporte de barreras',
+  ajustes: 'Ajustes razonables',
 }
 
 type PageId = keyof typeof pages
@@ -25,6 +42,7 @@ type PageId = keyof typeof pages
 function getCurrentPage(): PageId {
   const hash = window.location.hash.slice(1)
   if (hash.startsWith('portal/')) return 'portal'
+  if (hash.startsWith('comunicados/')) return 'comunicados'
   return Object.hasOwn(pages, hash) ? (hash as PageId) : 'inicio'
 }
 
@@ -83,11 +101,11 @@ export default function App() {
   }, [user, authMode, closeAuth])
 
   const Page = pages[currentPage]
-  const pageLabel = currentPage === 'portal' ? 'Portal del estudiante' : currentPage === 'biblioteca' ? 'Biblioteca y recursos' : navigationItems.find((item) => item.id === currentPage)!.label
+  const pageLabel = extraLabels[currentPage] ?? navigationItems.find((item) => item.id === currentPage)?.label ?? 'Inicio'
 
   return (
     <>
-      <AcademicLayout currentPage={currentPage} pageLabel={pageLabel} authOpen={authMode !== null}>
+      <AcademicLayout currentPage={currentPage} pageLabel={pageLabel} authOpen={authMode !== null} banner={<PhishingAlerts />}>
         <Page />
       </AcademicLayout>
       {authMode && <AuthDialog key={authMode} mode={authMode} onDismiss={closeAuth} />}

@@ -41,7 +41,8 @@ try {
       } else if (table === 'horarios') {
         assert.equal(url.searchParams.get('curso_id'), `in.(${courseId})`)
         await route.fulfill({ json: [{ id: 'horario-prueba', curso_id: courseId, dia_semana: 1, hora_inicio: '08:00:00', hora_fin: '10:00:00', aula: 'Aula de prueba', docente: 'Docente de prueba' }, { id: 'horario-repetido', curso_id: courseId, dia_semana: 4, hora_inicio: '11:00:00', hora_fin: '13:00:00', aula: 'Aula de prueba', docente: 'Docente de prueba' }] })
-      } else throw new Error(`Unexpected table: ${table}`)
+      } else if (table === 'comunicados') await route.fulfill({ json: [] })
+      else throw new Error(`Unexpected table: ${table}`)
     })
     const page = await context.newPage()
     const errors = []
@@ -49,7 +50,7 @@ try {
     await page.goto('http://127.0.0.1:5173/#servicios', { waitUntil: 'networkidle' })
     await page.locator('.navigation-link[href="#iniciar-sesion"]').click()
     const dialog = page.getByRole('dialog', { name: 'Iniciar sesión', exact: true })
-    await dialog.getByLabel('Correo electrónico', { exact: true }).fill(user.email)
+    await dialog.getByLabel('Correo institucional', { exact: true }).fill(user.email)
     await dialog.getByLabel('Contraseña', { exact: true }).fill('password-de-prueba')
     await dialog.getByRole('button', { name: 'Iniciar sesión', exact: true }).click()
     await expect(page.locator('#auth-dialog')).toHaveCount(0)
@@ -68,7 +69,7 @@ try {
     portal.on('pageerror', (error) => errors.push(error.message))
     await expect(portal.locator('.student-portal')).toBeVisible()
     await expect(portal.locator('#portal-content')).toBeEmpty()
-    assert.equal(queries.filter((url) => !url.pathname.endsWith('/roles_usuario')).length, 0)
+    assert.equal(queries.filter((url) => !url.pathname.endsWith('/roles_usuario') && !url.pathname.endsWith('/comunicados')).length, 0)
     if (width > 900) {
       const ratio = await portal.locator('.student-portal').evaluate((node) => node.querySelector('aside').getBoundingClientRect().width / node.getBoundingClientRect().width)
       assert.ok(Math.abs(ratio - 0.15) < 0.001)

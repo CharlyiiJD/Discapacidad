@@ -17,9 +17,9 @@ export default function Navbar({ currentPage, authOpen }: NavbarProps) {
         <a
           className="brand-link"
           href="#inicio"
-          aria-label={'Logo de My-University, ir a la p\u00e1gina de Inicio'}
+          aria-label={'Logo de UNCP Accesible, ir a la p\u00e1gina de Inicio'}
         >
-          <img className="brand-logo" src={mainLogo} alt="My-University" />
+          <img className="brand-logo" src={mainLogo} alt="UNCP Accesible" />
         </a>
         <ul className="navigation-links" role="list">
           {navigationItems.map(({ id, label, accessibleLabel }) => (

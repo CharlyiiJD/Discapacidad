@@ -14,6 +14,11 @@
   box-sizing: border-box;
 }
 
+html {
+  /* WCAG 2.4.11: el foco nunca queda tapado por los controles flotantes de voz (esquinas inferiores). */
+  scroll-padding-block: 16px 112px;
+}
+
 body {
   margin: 0;
   min-width: 320px;
@@ -42,7 +47,7 @@ button, a, input, textarea, select {
 
 button:focus-visible, a:focus-visible, input:focus-visible,
 textarea:focus-visible, select:focus-visible {
-  outline: 3px solid #125db0;
+  outline: 3px solid #196a44;
   outline-offset: 4px;
 }
 

@@ -3,10 +3,9 @@ import { ENROLLMENT_PERIOD, getEnrollments, getSchedules } from './student-data'
 import { formatGrade, getStudentConsolidatedGrades, isComplete } from './grades-data'
 import { weekDays } from './enrollment-utils'
 import { parseAction, type AssistantAction } from '../../supabase/functions/_shared/assistant-contract'
-import { loginFollowUp, type LocalCommandState } from './local-assistant'
 import { activeContentDialog, describeFocus, readableText } from './speech-content'
 
-export type ActionResult = { text: string; context: string; dismiss: boolean; followUp?: LocalCommandState }
+export type ActionResult = { text: string; context: string; dismiss: boolean }
 export const fieldNames: Record<string, string> = {
   'register-name': 'Nombre', 'register-surname': 'Apellidos', 'register-email': 'Correo electrónico',
   'register-password': 'Contraseña', 'register-confirmation': 'Confirmar contraseña',
@@ -15,10 +14,17 @@ export const fieldNames: Record<string, string> = {
 }
 export function currentAssistantPage() {
   const value = window.location.hash.slice(1) || 'inicio'
-  const allowed = ['inicio', 'servicios', 'accesibilidad', 'biblioteca', 'contacto', 'registro', 'iniciar-sesion', 'portal', 'portal/mis-cursos', 'portal/mis-notas', 'portal/mi-horario', 'portal/mis-creditos', 'portal/matricula']
+  const allowed = ['inicio', 'servicios', 'accesibilidad', 'biblioteca', 'contacto', 'comunicados', 'orientacion', 'barreras', 'ajustes', 'registro', 'iniciar-sesion', 'portal', 'portal/mis-cursos', 'portal/mis-notas', 'portal/mi-horario', 'portal/mis-creditos', 'portal/matricula']
   return allowed.includes(value) ? value : 'inicio'
 }
 const result = (text: string, dismiss = false, context = text): ActionResult => ({ text, dismiss, context })
+const pageLabels: Record<string, string> = { accesibilidad: 'Accesibilidad y ayuda', comunicados: 'Comunicados', orientacion: 'Orientación en el campus', barreras: 'Reporte de barreras', ajustes: 'Ajustes razonables' }
+const sectionTargets = {
+  programas: ['inicio', 'programs-title', 'programas'], comunidad: ['inicio', 'community-title', 'comunidad'], noticias: ['inicio', 'news-title', 'noticias'], eventos: ['inicio', 'events-title', 'eventos'],
+  'orientacion-academica': ['servicios', 'servicio-orientacion', 'orientación académica'], becas: ['servicios', 'servicio-becas', 'becas y oportunidades'], 'apoyo-estudiantes': ['servicios', 'servicio-apoyo', 'apoyo a estudiantes'], 'soporte-tecnologico': ['servicios', 'servicio-soporte', 'soporte tecnológico'], 'atencion-consultas': ['servicios', 'servicio-consultas', 'atención y consultas'],
+  'herramientas-accesibles': ['accesibilidad', 'accessibility-modules-title', 'herramientas de accesibilidad'], 'recursos-accesibles': ['accesibilidad', 'accessibility-resources-title', 'recursos y apoyo'], 'preguntas-frecuentes': ['accesibilidad', 'accessibility-faq-title', 'preguntas frecuentes'],
+  'alertas-phishing': ['comunicados', 'alert-settings-title', 'alertas de phishing'], 'comunicados-publicados': ['comunicados', 'published-title', 'comunicados publicados'],
+} as const
 export async function waitForElement(id: string, signal: AbortSignal): Promise<HTMLElement> {
   for (let attempt = 0; attempt < 40; attempt++) {
     signal.throwIfAborted()
@@ -71,9 +77,10 @@ export async function executeAssistantAction(input: AssistantAction, userId: str
     await new Promise((resolve) => setTimeout(resolve, 100))
     signal.throwIfAborted()
     const target = await waitForElement(id, signal)
+    if (!target.hasAttribute('tabindex') && !target.matches('input, select, textarea, button, a[href]')) target.setAttribute('tabindex', '-1')
     target.focus({ preventScroll: true })
     target.scrollIntoView({ block: 'start', behavior: 'instant' })
-    if (hash === 'inicio') window.scrollTo({ top: 0, behavior: 'instant' })
+    if (hash === 'inicio' && id === 'contenido-principal') window.scrollTo({ top: 0, behavior: 'instant' })
     return result(`He abierto ${label}.`, true)
   }
   if (action.name === 'open_registration') {
@@ -81,7 +88,11 @@ export async function executeAssistantAction(input: AssistantAction, userId: str
     return navigate('registro', 'register-name', 'el formulario de registro')
   }
   if (action.name === 'open_login') return userId ? result('Ya has iniciado sesión.') : navigate('iniciar-sesion', 'login-email', 'el formulario de inicio de sesión')
-  if (action.name === 'navigate_to_page') return navigate(action.arguments.page, action.arguments.page === 'contacto' ? 'contacto' : 'contenido-principal', action.arguments.page === 'accesibilidad' ? 'Accesibilidad y ayuda' : action.arguments.page)
+  if (action.name === 'navigate_to_page') return navigate(action.arguments.page, action.arguments.page === 'contacto' ? 'contacto' : 'contenido-principal', pageLabels[action.arguments.page] ?? action.arguments.page)
+  if (action.name === 'navigate_to_section') {
+    const [page, id, label] = sectionTargets[action.arguments.section]
+    return navigate(page, id, label)
+  }
   if (action.name === 'go_back') {
     const page = back()
     if (!page) return result('No hay una página anterior dentro de esta sesión.')
@@ -105,7 +116,10 @@ export async function executeAssistantAction(input: AssistantAction, userId: str
   // All academic reads revalidate Auth and bind every query to its actual user ID.
   const { data, error } = await supabase.auth.getUser()
   signal.throwIfAborted()
-  if (error || !userId || data.user?.id !== userId) return { ...result('Necesitas iniciar sesión para consultar tu información académica. ¿Quieres que abra el formulario?'), followUp: loginFollowUp }
+  if (error || !userId || data.user?.id !== userId) {
+    const opened = await navigate('iniciar-sesion', 'login-email', 'el formulario de inicio de sesión')
+    return { ...opened, text: 'Necesitas iniciar sesión para consultar tu información académica. He abierto el formulario de inicio de sesión.' }
+  }
   if (action.name === 'open_academic_section') return navigate(`portal/${action.arguments.section}`, 'portal-content', action.arguments.section === 'matricula' ? 'Matrícula' : action.arguments.section.replaceAll('-', ' '))
   const enrollments = await getEnrollments(data.user.id, signal, action.name === 'get_student_grades' ? undefined : ENROLLMENT_PERIOD)
   signal.throwIfAborted()

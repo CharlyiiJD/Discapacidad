@@ -7,23 +7,29 @@ import 'swiper/css'
 import 'swiper/css/pagination'
 
 const images = {
-  technology: { id: 'photo-1581092921461-eab62e97a780', alt: 'Persona examinando una muestra con un microscopio en un laboratorio de investigación' },
-  health: { id: 'photo-1576091160399-112ba8d25d1d', alt: 'Profesional de salud con estetoscopio consultando información en un teléfono' },
-  business: { id: 'photo-1521737711867-e3b97375f902', alt: 'Equipo reunido alrededor de una mesa con computadoras para colaborar' },
-  learning: { id: 'photo-1523240795612-9a054b0db644', alt: 'Estudiantes compartiendo ideas y materiales de estudio en una biblioteca' },
+  systems: { id: 'photo-1517694712202-14dd9538aa97', alt: 'Laptop sobre un escritorio mostrando código de programación en la pantalla' },
+  industrial: { id: 'photo-1581091226825-a6a2a5aee158', alt: 'Ingeniera trabajando con una laptop junto a un equipo de automatización industrial' },
+  nursing: { id: 'photo-1631217868264-e5b90bb7e133', alt: 'Profesional de salud con bata blanca conversando con una paciente en un consultorio' },
+  psychology: { id: 'photo-1584515933487-779824d29309', alt: 'Dos personas tomadas de las manos en un gesto de apoyo y acompañamiento' },
+  administration: { id: 'photo-1552664730-d307ca884978', alt: 'Equipo en una reunión de trabajo mientras una persona organiza ideas con notas adhesivas en la pared' },
+  accounting: { id: 'photo-1554224155-6726b3ff858f', alt: 'Persona revisando formularios contables y tributarios junto a una calculadora' },
+  economics: { id: 'photo-1611974789855-9c2a0a7236a3', alt: 'Gráfico financiero de velas y líneas de tendencia en una pantalla' },
+  education: { id: 'photo-1509062522246-3755977927d7', alt: 'Docente dirigiendo una clase frente a estudiantes sentados en un aula' },
+  law: { id: 'photo-1589829545856-d10d557cf95f', alt: 'Estatua de la justicia con los ojos vendados sosteniendo una balanza' },
+  communication: { id: 'photo-1478737270239-2f02b77fc618', alt: 'Micrófono de estudio de radio preparado para una grabación' },
 }
 
 const programs = [
-  { name: 'Ingeniería de sistemas', area: 'TECNOLOGÍA', image: images.technology },
-  { name: 'Ingeniería industrial', area: 'INGENIERÍA', image: images.technology },
-  { name: 'Enfermería', area: 'CIENCIAS DE LA SALUD', image: images.health },
-  { name: 'Psicología', area: 'BIENESTAR Y COMUNIDAD', image: images.health },
-  { name: 'Administración', area: 'NEGOCIOS Y GESTIÓN', image: images.business },
-  { name: 'Contabilidad', area: 'NEGOCIOS Y GESTIÓN', image: images.business },
-  { name: 'Economía', area: 'CIENCIAS SOCIALES', image: images.business },
-  { name: 'Educación', area: 'APRENDIZAJE', image: images.learning },
-  { name: 'Derecho', area: 'SOCIEDAD Y JUSTICIA', image: images.learning },
-  { name: 'Comunicación', area: 'HUMANIDADES', image: images.learning },
+  { name: 'Ingeniería de sistemas', area: 'TECNOLOGÍA', image: images.systems },
+  { name: 'Ingeniería industrial', area: 'INGENIERÍA', image: images.industrial },
+  { name: 'Enfermería', area: 'CIENCIAS DE LA SALUD', image: images.nursing },
+  { name: 'Psicología', area: 'BIENESTAR Y COMUNIDAD', image: images.psychology },
+  { name: 'Administración', area: 'NEGOCIOS Y GESTIÓN', image: images.administration },
+  { name: 'Contabilidad', area: 'NEGOCIOS Y GESTIÓN', image: images.accounting },
+  { name: 'Economía', area: 'CIENCIAS SOCIALES', image: images.economics },
+  { name: 'Educación', area: 'APRENDIZAJE', image: images.education },
+  { name: 'Derecho', area: 'SOCIEDAD Y JUSTICIA', image: images.law },
+  { name: 'Comunicación', area: 'HUMANIDADES', image: images.communication },
 ]
 
 export default function ProgramCarousel() {
@@ -68,7 +74,7 @@ export default function ProgramCarousel() {
                 <img src={`https://images.unsplash.com/${program.image.id}?auto=format&fit=crop&w=800&q=80`} alt={program.image.alt} loading="lazy" />
                 <p className="section-eyebrow">{program.area}</p>
                 <h3>{program.name}</h3>
-                <a className="text-link" href="#contacto" aria-label={`Conocer más sobre ${program.name}, solicitar orientación sobre esta carrera`}>Conocer más<ArrowRight size={18} aria-hidden="true" /></a>
+                <a className="text-link" href="#contacto" aria-label={`Conocer ${program.name}, solicitar orientación sobre esta carrera`}>Conocer {program.name}<ArrowRight size={18} aria-hidden="true" /></a>
               </article>
             )}
           </SwiperSlide>

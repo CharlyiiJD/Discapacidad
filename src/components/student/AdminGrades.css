@@ -9,8 +9,8 @@
 .admin-grades h3 { font-size: 19px; font-weight: 700; line-height: 1.5; margin: 0 0 8px; }
 .grade-consolidated legend { font-size: 18px; font-weight: 700; margin-bottom: 16px; }
 .grade-criteria { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.grade-save { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 46px; padding: 12px 20px; border: 0; border-radius: 4px; color: #fff; background: #1266c5; font-weight: 700; cursor: pointer; }
-.grade-save:hover:not(:disabled) { background: #0d4f9c; }
+.grade-save { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 46px; padding: 12px 20px; border: 0; border-radius: 4px; color: #fff; background: #1c754c; font-weight: 700; cursor: pointer; }
+.grade-save:hover:not(:disabled) { background: #155b3b; }
 .grade-save:disabled { background: #64748b; cursor: default; }
 .portal-content .grade-error { color: #a02c30; }
 .grade-status, .grade-error, .grade-dirty { margin: 12px 0 0; }

@@ -1,5 +1,13 @@
-import { ArrowRight, FileText, Accessibility, MessagesSquare } from 'lucide-react'
+import { ArrowRight, FileText, Accessibility, MessagesSquare, Megaphone, Navigation, TriangleAlert, ClipboardCheck } from 'lucide-react'
 import '../sections.css'
+import '../modulos.css'
+
+const modules = [
+  { Icon: Megaphone, href: '#comunicados', title: 'Comunicados accesibles', text: 'Comunicados oficiales en texto completo y alertas de phishing como notificación.' },
+  { Icon: Navigation, href: '#orientacion', title: 'Orientación en el campus', text: 'Rutas guiadas por voz y vibración con avisos de escaleras, desniveles y obras.' },
+  { Icon: TriangleAlert, href: '#barreras', title: 'Reporte de barreras', text: 'Reporta por voz una barrera con tu ubicación; llega a la oficina responsable.' },
+  { Icon: ClipboardCheck, href: '#ajustes', title: 'Ajustes razonables', text: 'Registra una vez tus ajustes; se notifican a cada docente y queda constancia.' },
+]
 
 const resources = [
   { Icon: FileText, title: 'Información en formatos accesibles', description: 'Consulta sobre materiales y documentos en un formato que puedas leer y utilizar con tus herramientas de apoyo.' },
@@ -11,6 +19,13 @@ export default function Accesibilidad() {
   return (
     <div className="section-page">
       <p className="section-page-intro">Un espacio para encontrar recursos, comunicar tus necesidades y solicitar apoyo para tu experiencia universitaria.</p>
+      <img className="section-banner" src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?auto=format&fit=crop&w=1600&q=80" alt="Dos personas conversando sentadas frente a frente en una mesa durante una reunión de acompañamiento" loading="lazy" />
+      <section aria-labelledby="accessibility-modules-title" style={{ marginBottom: 48 }}>
+        <h2 id="accessibility-modules-title" className="section-page-subtitle">Herramientas de UNCP Accesible</h2>
+        <ul className="module-hub" role="list">
+          {modules.map(({ Icon, href, title, text }) => <li key={href}><a href={href}><Icon size={28} strokeWidth={1.6} aria-hidden="true" /><strong>{title}</strong><span>{text}</span></a></li>)}
+        </ul>
+      </section>
       <section aria-labelledby="accessibility-resources-title">
         <h2 id="accessibility-resources-title" className="section-page-subtitle">Recursos y apoyo</h2>
         <ul className="service-list accessibility-list" role="list">

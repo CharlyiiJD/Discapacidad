@@ -11,6 +11,12 @@ const expectAction = (text, name, args = {}, page = 'inicio', state = {}) => {
 for (const phrase of ['Abre el modal de iniciar sesión', 'Quiero ingresar', 'Abre el panel de login', 'INICIAR SESIÓN', 'Llévame al formulario de acceso a mi cuenta', 'Deseo acceder a mi cuenta']) expectAction(phrase, 'open_login')
 for (const phrase of ['Quiero registrarme', 'Deseo crear una cuenta', 'Soy nuevo y necesito inscribirme', 'Llévame al formulario para crear un usuario', 'Crear cuenta', 'Registro']) expectAction(phrase, 'open_registration')
 for (const [phrase, page] of [['Ve al inicio', 'inicio'], ['Abre biblioteca', 'biblioteca'], ['Llévame a ayuda', 'accesibilidad'], ['Abre servicios', 'servicios'], ['Abre contacto', 'contacto']]) expectAction(phrase, 'navigate_to_page', { page })
+for (const [phrase, section] of [
+  ['Abre nuestros programas', 'programas'], ['Llévame a la comunidad', 'comunidad'], ['Ver noticias', 'noticias'], ['Próximos eventos', 'eventos'],
+  ['Orientación académica de servicios', 'orientacion-academica'], ['Quiero ver las becas', 'becas'], ['Apoyo a estudiantes', 'apoyo-estudiantes'], ['Soporte tecnológico', 'soporte-tecnologico'], ['Atención y consultas', 'atencion-consultas'],
+  ['Herramientas de accesibilidad', 'herramientas-accesibles'], ['Recursos y apoyo', 'recursos-accesibles'], ['Preguntas frecuentes de accesibilidad', 'preguntas-frecuentes'], ['Alertas de phishing', 'alertas-phishing'], ['Comunicados publicados', 'comunicados-publicados'],
+]) expectAction(phrase, 'navigate_to_section', { section })
+assert.equal(interpretLocalCommand('Abre becas y biblioteca', 'inicio').state.choices?.length, 2)
 for (const [label, section] of [['mis cursos', 'mis-cursos'], ['mis notas', 'mis-notas'], ['mi horario', 'mi-horario'], ['mis créditos', 'mis-creditos'], ['matrícula', 'matricula']]) expectAction(`Abre ${label}`, 'open_academic_section', { section })
 expectAction('Lee mis cursos', 'get_student_courses')
 expectAction('Consulta mis calificaciones', 'get_student_grades')
@@ -45,10 +51,8 @@ expectAction('Quiero que abras mis notas', 'open_academic_section', { section: '
 const closeChoice = interpretLocalCommand('Cierra registro o login', 'registro')
 expectAction('Registro', 'close_auth_dialog', { mode: 'registro' }, 'registro', closeChoice.state)
 for (const phrase of ['No cierres mi sesión', 'No apagues el micrófono', 'No quiero cerrar registro']) assert.equal(interpretLocalCommand(phrase, 'inicio').reply.action, null)
-const offered = interpretLocalCommand('¿Dónde puedo consultar mis notas?', 'inicio')
-assert.equal(offered.reply.action, null)
-expectAction('Sí', 'open_academic_section', { section: 'mis-notas' }, 'inicio', offered.state)
-assert.equal(interpretLocalCommand('No', 'inicio', offered.state).reply.action, null)
+expectAction('¿Dónde puedo consultar mis notas?', 'open_academic_section', { section: 'mis-notas' })
+expectAction('Biblioteca por favor', 'navigate_to_page', { page: 'biblioteca' })
 const ambiguous = interpretLocalCommand('Inscríbeme', 'inicio')
 assert.equal(ambiguous.state.choices.length, 2)
 assert.equal(interpretLocalCommand('Sí', 'inicio', ambiguous.state).reply.action, null)

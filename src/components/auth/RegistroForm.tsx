@@ -1,6 +1,7 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { supabase } from '../../lib/supabase'
 import PasswordField from './PasswordField'
+import { isInstitutionalEmail } from '../../lib/institutional-email'
 
 const fieldLabels = {
   'register-name': 'Nombre',
@@ -51,7 +52,8 @@ export default function RegistroForm() {
     if (!apellidos) nextErrors['register-surname'] = 'Ingresa tus apellidos para crear la cuenta.'
     if (!email) nextErrors['register-email'] = 'Ingresa tu correo electrónico.'
     else if (!email.includes('@')) nextErrors['register-email'] = 'El correo debe incluir el signo arroba (@). Escribe una dirección como nombre@dominio.com.'
-    else if (emailInput.validity.typeMismatch) nextErrors['register-email'] = 'El correo electrónico no es válido. Revisa lo que escribiste antes y después del signo arroba, por ejemplo nombre@dominio.com.'
+    else if (emailInput.validity.typeMismatch) nextErrors['register-email'] = 'El correo electrónico no es válido. Revisa lo que escribiste antes y después del signo arroba, por ejemplo nombre@uncp.edu.pe.'
+    else if (!isInstitutionalEmail(email)) nextErrors['register-email'] = 'Usa tu correo institucional, que termina en @uncp.edu.pe.'
     if (!password) nextErrors['register-password'] = 'Crea una contraseña de al menos 12 caracteres.'
     else if (password.length < 12) nextErrors['register-password'] = 'La contraseña debe tener al menos 12 caracteres.'
     if (!confirmation) nextErrors['register-confirmation'] = 'Vuelve a escribir tu contraseña para confirmarla.'
@@ -179,19 +181,20 @@ export default function RegistroForm() {
         </div>
 
         <div className="auth-field">
-          <label htmlFor="register-email">Correo electrónico</label>
+          <label htmlFor="register-email">Correo institucional</label>
           <input
             id="register-email"
             name="correo"
             type="email"
             autoComplete="email"
+            placeholder="nombre@uncp.edu.pe"
             required
             disabled={isLoading}
             aria-invalid={errors['register-email'] ? true : undefined}
             aria-describedby={`register-email-help${errors['register-email'] ? ' register-email-error' : ''}`}
           />
           <p id="register-email-help" className="screen-reader-only">
-            Ingresa el correo electrónico que deseas asociar a tu cuenta.
+            Ingresa tu correo institucional, que termina en arroba uncp punto edu punto pe.
             Campo obligatorio.
           </p>
           {errors['register-email'] && <p id="register-email-error" className="auth-field-error">{errors['register-email']}</p>}

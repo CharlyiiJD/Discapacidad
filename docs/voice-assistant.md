@@ -1,4 +1,4 @@
-# Asistente local My-University
+# Asistente local UNCP Accesible
 
 ## Modo actual
 

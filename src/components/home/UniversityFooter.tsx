@@ -11,7 +11,7 @@ export default function UniversityFooter() {
     <footer className="university-footer">
       <div className="content-container footer-grid">
         <div className="footer-brand">
-          <a href="#inicio" aria-label="Logo de My-University, volver a Inicio"><img src="/mini-logo.png" width="102" height="55" alt="My-University" /></a>
+          <a href="#inicio" aria-label="Logo de UNCP Accesible, volver a Inicio"><img src="/mini-logo.png" width="102" height="55" alt="UNCP Accesible" /></a>
           <p>Aprender nos conecta.<br />Una universidad abierta al conocimiento, a las personas y a nuevas posibilidades.</p>
           <div className="social-links" role="group" aria-label="Redes sociales">
             {[
@@ -24,7 +24,7 @@ export default function UniversityFooter() {
         </div>
         {columns.map((column) => <nav key={column.title} aria-label={`Pie de página: ${column.title}`}><h2>{column.title}</h2><ul role="list">{column.links.map((link) => <li key={link.label}><a href={link.href} aria-label={`${link.label}, ir a esta sección`}>{link.label}</a></li>)}</ul></nav>)}
       </div>
-      <div className="content-container footer-bottom"><p>© {new Date().getFullYear()} My-University</p><a href="#inicio" aria-label="Volver al inicio de la página">Volver arriba<ArrowUp size={17} aria-hidden="true" /></a></div>
+      <div className="content-container footer-bottom"><p>© {new Date().getFullYear()} UNCP Accesible</p><a href="#inicio" aria-label="Volver al inicio de la página">Volver arriba<ArrowUp size={17} aria-hidden="true" /></a></div>
     </footer>
   )
 }

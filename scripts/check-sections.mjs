@@ -20,7 +20,7 @@ try {
       assert.equal(await page.locator('main').evaluate((node) => node === document.activeElement), true)
       assert.equal(await page.locator('header').innerText(), headerText)
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false)
-      await expect(page).toHaveTitle(`${title} | My-University`)
+      await expect(page).toHaveTitle(`${title} | UNCP Accesible`)
       if (id === 'accesibilidad') {
         const question = page.getByText('¿Cómo puedo solicitar apoyo?', { exact: true })
         await question.focus()

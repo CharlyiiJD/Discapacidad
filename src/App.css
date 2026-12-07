@@ -75,24 +75,24 @@
 
 .navigation-link:hover {
   background: #f1f5f9;
-  color: #1364bd;
+  color: #1b724a;
 }
 
 .navigation-link[aria-current='page'] {
-  background: #edf5ff;
-  color: #125db0;
+  background: #ebf7f1;
+  color: #196a44;
 }
 
 .navigation-link--primary {
   margin-left: 12px;
   padding-inline: 22px;
-  background: #1266c5;
+  background: #1c754c;
   color: #ffffff;
 }
 
 .navigation-link--primary:hover,
 .navigation-link--primary[aria-current='page'] {
-  background: #0d4f9c;
+  background: #155b3b;
   color: #ffffff;
 }
 
@@ -100,7 +100,7 @@
 .navigation-link:focus-visible,
 .skip-link:focus-visible,
 .academic-main:focus-visible {
-  outline: 3px solid #125db0;
+  outline: 3px solid #196a44;
   outline-offset: 4px;
 }
 
@@ -167,7 +167,7 @@
   padding: 12px 16px;
   border-radius: 6px;
   background: #ffffff;
-  color: #125db0;
+  color: #196a44;
   font-weight: 700;
   transform: translateY(calc(-100% - 24px));
 }

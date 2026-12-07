@@ -9,7 +9,7 @@
 .enrollment-courses { margin-top: 28px; }
 .enrollment-courses legend { margin-bottom: 12px; font-size: 19px; font-weight: 700; }
 .enrollment-select-all { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-bottom: 12px; font-size: 14px; cursor: pointer; }
-.enrollment-form input[type='checkbox'] { width: 20px; height: 20px; accent-color: #125db0; cursor: pointer; }
+.enrollment-form input[type='checkbox'] { width: 20px; height: 20px; accent-color: #196a44; cursor: pointer; }
 .enrollment-table input[type='checkbox'] { margin: 12px; }
 .enrollment-form input:disabled { cursor: default; }
 .enrollment-table td:nth-child(3) { min-width: 180px; }
@@ -17,13 +17,13 @@
 .enrollment-registered { display: inline-flex; align-items: center; gap: 6px; color: #087366; font-weight: 600; }
 .enrollment-confirmation { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding-top: 20px; border-top: 1px solid #dce3e9; }
 .enrollment-total { margin: 0; }
-.enrollment-submit { min-height: 46px; padding: 12px 20px; border: 0; border-radius: 4px; color: #fff; background: #1266c5; font-weight: 700; cursor: pointer; }
-.enrollment-submit:hover:not(:disabled) { background: #0d4f9c; }
+.enrollment-submit { min-height: 46px; padding: 12px 20px; border: 0; border-radius: 4px; color: #fff; background: #1c754c; font-weight: 700; cursor: pointer; }
+.enrollment-submit:hover:not(:disabled) { background: #155b3b; }
 .enrollment-submit:disabled { background: #64748b; cursor: default; }
 .enrollment-message, .enrollment-error { margin: 0; line-height: 1.7; }
 .portal-content .enrollment-error { color: #a02c30; }
 .credit-summary { font-size: 20px; font-weight: 700; }
-.enrollment-locked-message:focus { outline: 3px solid #125db0; outline-offset: 4px; }
+.enrollment-locked-message:focus { outline: 3px solid #196a44; outline-offset: 4px; }
 .enrollment-locked-links { display: flex; flex-wrap: wrap; gap: 16px; }
-.enrollment-locked-links a { display: inline-flex; align-items: center; min-height: 44px; color: #125db0; font-weight: 700; text-decoration: underline; }
+.enrollment-locked-links a { display: inline-flex; align-items: center; min-height: 44px; color: #196a44; font-weight: 700; text-decoration: underline; }
 @media (max-width: 600px) { .enrollment-filters { grid-template-columns: 1fr; gap: 20px; } .enrollment-submit { width: 100%; } }

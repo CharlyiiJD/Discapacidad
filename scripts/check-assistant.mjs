@@ -44,6 +44,7 @@ try {
       if (table === 'matriculas') { assert.equal(url.searchParams.get('estudiante_id'), `eq.${studentId}`); return route.fulfill({ json: [{ id: 'enrollment-test', curso_id: courseId, periodo: '2026-II', estado: 'matriculado', curso: course }] }) }
       if (table === 'horarios') { assert.equal(url.searchParams.get('curso_id'), `in.(${courseId})`); return route.fulfill({ json: [{ id: 'schedule-test', curso_id: courseId, dia_semana: 1, hora_inicio: '08:00:00', hora_fin: '10:00:00', aula: 'Prueba' }] }) }
       if (table === 'consolidados') { assert.equal(url.searchParams.get('matricula.estudiante_id'), `eq.${studentId}`); return route.fulfill({ json: [{ id: 'grades-test', matricula_id: 'enrollment-test', c1_nota1: 10, c1_nota2: 20, c1_nota3: null, c2_nota1: null, c2_nota2: null, c2_nota3: null, promedio_c1: null, promedio_c2: null, nota_final: null }] }) }
+      if (table === 'comunicados') return route.fulfill({ json: [] })
       throw new Error(`Unexpected query ${table}`)
     })
     const page = await context.newPage(), errors = []
@@ -98,9 +99,7 @@ try {
     await page.screenshot({ path: `artifacts/assistant-registration-${width}.png` })
     await say('Quiero que cierres la sección donde hago mi registro', 'He cerrado')
     await expect(page.locator('#auth-dialog')).toHaveCount(0)
-    await say('¿Dónde puedo consultar mis notas?', '¿Quieres que abra Mis notas?')
-    await say('Sí', 'Necesitas iniciar sesión')
-    await say('Sí', 'He abierto')
+    await say('¿Dónde puedo consultar mis notas?', 'Necesitas iniciar sesión')
     await expect(page.locator('#login-email')).toBeFocused()
     await say('Apaga el micrófono', 'Micrófono desactivado')
     await say('Silencia las respuestas', 'Respuestas habladas desactivadas')

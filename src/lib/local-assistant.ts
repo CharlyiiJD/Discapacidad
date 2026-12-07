@@ -1,13 +1,29 @@
 import type { AssistantAction, AssistantReply } from '../../supabase/functions/_shared/assistant-contract'
 
 type Option = { label: string; action: AssistantAction; aliases: RegExp }
-export type LocalCommandState = { confirmation?: Option; choices?: Option[] }
-type Interpretation = { reply: AssistantReply; state: LocalCommandState }
+export type LocalCommandState = { choices?: Option[] }
+type Interpretation = { reply: AssistantReply; state: LocalCommandState; unrecognized?: boolean }
 const normalize = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
 const emptyAction = (name: Extract<AssistantAction, { arguments: Record<string, never> }>['name']): AssistantAction => ({ name, arguments: {} })
 const login: Option = { label: 'el inicio de sesión', action: emptyAction('open_login'), aliases: /\b(login|log in|iniciar sesion|inicia sesion|inicie sesion|inicio de sesion|inicio sesion|ingresar|identificarme|entrar a mi cuenta|acceder a mi cuenta|formulario de acceso)\b/ }
 const registration: Option = { label: 'el registro', action: emptyAction('open_registration'), aliases: /\b(registro|registrarme|registrar(?:me)?|registrate|crear (?:una |mi )?cuenta|creacion de cuenta|crear (?:un )?usuario|soy nuevo)\b/ }
 const academic = (section: 'mis-cursos' | 'mis-notas' | 'mi-horario' | 'mis-creditos' | 'matricula', label: string, aliases: RegExp): Option => ({ label, aliases, action: { name: 'open_academic_section', arguments: { section } } })
+const sections: Option[] = ([
+  ['programas', 'Programas', /\b(programas?|carreras? universitarias?|nuestros programas)\b/],
+  ['comunidad', 'Comunidad', /\b(comunidad universitaria|nuestra comunidad|comunidad)\b/],
+  ['noticias', 'Noticias', /\b(noticias?|actualidad)\b/],
+  ['eventos', 'Eventos', /\b(eventos?|actividades universitarias?|vida universitaria)\b/],
+  ['orientacion-academica', 'Orientación académica', /\b(orientacion academica|admision|postular)\b/],
+  ['becas', 'Becas y oportunidades', /\b(becas?|oportunidades de apoyo)\b/],
+  ['apoyo-estudiantes', 'Apoyo a estudiantes', /\b(apoyo (?:a|para) (?:los )?estudiantes|apoyo estudiantil)\b/],
+  ['soporte-tecnologico', 'Soporte tecnológico', /\b(soporte tecnologico|ayuda tecnologica|soporte tecnico)\b/],
+  ['atencion-consultas', 'Atención y consultas', /\b(atencion y consultas|atencion al estudiante|consultas de servicios)\b/],
+  ['herramientas-accesibles', 'Herramientas de UNCP Accesible', /\b(herramientas (?:de )?(?:uncp )?accesibles?|herramientas de accesibilidad)\b/],
+  ['recursos-accesibles', 'Recursos y apoyo', /\b(recursos y apoyo|recursos de accesibilidad|recursos accesibles|formatos accesibles)\b/],
+  ['preguntas-frecuentes', 'Preguntas frecuentes', /\b(preguntas frecuentes|preguntas comunes|faq)\b/],
+  ['alertas-phishing', 'Alertas de phishing', /\b(alertas? de phishing|notificaciones? de phishing)\b/],
+  ['comunicados-publicados', 'Comunicados publicados', /\b(comunicados publicados)\b/],
+] as const).map(([section, label, aliases]) => ({ label, aliases, action: { name: 'navigate_to_section', arguments: { section } } }))
 const targets: Option[] = [
   login, registration,
   academic('mis-cursos', 'Mis cursos', /\b(cursos?|asignaturas?)\b/),
@@ -19,13 +35,16 @@ const targets: Option[] = [
     ['inicio', 'Inicio', /\binicio\b(?! (?:de )?sesion)|\b(pagina principal|portada|home)\b/],
     ['biblioteca', 'Biblioteca', /\b(biblioteca|libros?|materiales?|pdfs?)\b/],
     ['servicios', 'Servicios', /\b(servicios?)\b/],
-    ['accesibilidad', 'Accesibilidad y ayuda', /\b(accesibilidad|ayuda|soporte)\b/],
+    ['accesibilidad', 'Accesibilidad y ayuda', /\b(accesibilidad|ayuda(?! tecnologica)|soporte(?! tecnologico| tecnico))\b/],
     ['contacto', 'Contacto', /\b(contacto|contactar|formulario de contacto)\b/],
+    ['comunicados', 'Comunicados', /\b(comunicados?|avisos?|anuncios?|alertas?|phishing)\b/],
+    ['orientacion', 'Orientación en el campus', /\b(orientacion en el campus|rutas?|como llego|como llegar|mapa del campus|guia por el campus)\b/],
+    ['barreras', 'Reporte de barreras', /\b(barreras?|reportar (?:un |una )?(?:problema|barrera|obstaculo)|obstaculos?)\b/],
+    ['ajustes', 'Ajustes razonables', /\b(ajustes? razonables?|adaptaciones|tiempo adicional|braille|examen digital)\b/],
   ] as const).map(([page, label, aliases]): Option => ({ label, aliases, action: { name: 'navigate_to_page', arguments: { page } } })),
 ]
 const response = (message: string, state: LocalCommandState = {}): Interpretation => ({ reply: { message, action: null }, state })
 const perform = (action: AssistantAction): Interpretation => ({ reply: { message: '', action }, state: {} })
-const propose = (option: Option) => response(`¿Quieres que abra ${option.label}? Responde sí o no.`, { confirmation: option })
 export function commandConfirmation(raw: string): boolean | null {
   const text = normalize(raw)
   if (/^(si|si por favor|claro|adelante|de acuerdo|hazlo|confirmo|confirmar|confirmo el dato|confirmar dato|si abrela|si abrelo)$/.test(text)) return true
@@ -66,7 +85,6 @@ export function interpretLocalCommand(raw: string, page: string, state: LocalCom
   if (/\b(lee|leeme|leer|escuchar)\b.*\b(esta pagina|esta seccion|la seccion|la pagina|seccion actual|pagina actual|(?:el )?contenido(?: principal)?)\b/.test(text)) return perform(emptyAction('read_current_section'))
   if (commandConfirmation(text) === false) return response('De acuerdo. No realizaré esa acción.')
   if (commandConfirmation(text) === true) {
-    if (state.confirmation) return perform(state.confirmation.action)
     if (state.choices) return response(`Primero elige una opción: ${state.choices.map((option) => option.label).join(' o ')}.`, state)
     return response('No hay una acción pendiente. ¿Qué sección quieres abrir?')
   }
@@ -97,13 +115,20 @@ export function interpretLocalCommand(raw: string, page: string, state: LocalCom
   if (/\b(que (?:puedo (?:pedir|decir)|comandos)|que puedes hacer|como funcionas)\b/.test(text)) return response('Puedes abrir o cerrar registro e inicio de sesión, navegar a biblioteca, servicios o contacto, consultar cursos, notas, créditos y horario, cerrar sesión, leer esta sección o moverte al siguiente campo. Para detenerme, di apaga el micrófono o pulsa Alt, Mayúsculas y V. Si no entiendo una frase, te pediré reformularla.')
   if (/^(hola|buenos dias|buenas tardes|buenas noches|gracias)$/.test(text)) return response('¿Qué sección quieres abrir o consultar?')
 
-  const matches = targets.filter((option) => option.aliases.test(text))
+  const sectionMatches = sections.filter((option) => option.aliases.test(text))
+  const sectionParents: Record<string, string> = {
+    programas: 'inicio', comunidad: 'inicio', noticias: 'inicio', eventos: 'inicio',
+    'orientacion-academica': 'servicios', becas: 'servicios', 'apoyo-estudiantes': 'servicios', 'soporte-tecnologico': 'servicios', 'atencion-consultas': 'servicios',
+    'herramientas-accesibles': 'accesibilidad', 'recursos-accesibles': 'accesibilidad', 'preguntas-frecuentes': 'accesibilidad', 'alertas-phishing': 'comunicados', 'comunicados-publicados': 'comunicados',
+  }
+  const parentPages = new Set(sectionMatches.flatMap((option) => option.action.name === 'navigate_to_section' ? [sectionParents[option.action.arguments.section]] : []))
+  const matches = [...sectionMatches, ...targets.filter((option) => option.aliases.test(text) && !(option.action.name === 'navigate_to_page' && parentPages.has(option.action.arguments.page)))]
   if (!matches.length && /\b(inscribirme|inscribeme|inscripcion|inscribir)\b/.test(text)) return response('¿Quieres crear una cuenta o matricular cursos?', { choices: [registration, targets.find((option) => option.label === 'Matrícula')!] })
   if (!matches.length && /\b(regresa|vuelve|volver|retrocede|atras|pagina anterior)\b/.test(text)) return perform(emptyAction('go_back'))
   if (matches.length > 1) return response(`¿Cuál quieres abrir primero: ${matches.map((option) => option.label).join(' o ')}?`, { choices: matches })
   if (matches.length === 1) {
     const option = matches[0]
-    if (/\b(donde|como (?:puedo|hago para))\b/.test(text)) return propose(option)
+    if (/\b(donde|como (?:puedo|hago para))\b/.test(text)) return perform(option.action)
     if (option.action.name === 'open_academic_section' && !/\b(abre|abrir|llevame|ir|ve)\b/.test(text) && /\b(lee|leeme|leer|consulta|consultar|dime|cuantos|cual|cuales|tengo|estoy|estado)\b/.test(text)) {
       const section = option.action.arguments.section
       if (section === 'mis-cursos') return perform(emptyAction('get_student_courses'))
@@ -113,9 +138,8 @@ export function interpretLocalCommand(raw: string, page: string, state: LocalCom
       if (section === 'matricula') return perform(emptyAction('get_enrollment_status'))
     }
     if (/\b(abre|abrir|abras|abrirme|muestra|muestrame|mostrar|llevame|llevar|dirigeme|quiero|deseo|necesito|ir|ve|ver|entrar|ingresar|iniciar|crear|registrarme|matricularme|soy nuevo)\b/.test(text) || text === normalize(option.label) || option === registration && text === 'registro' || option === login && /^(login|iniciar sesion|inicio de sesion)$/.test(text)) return perform(option.action)
-    return propose(option)
+    return perform(option.action)
   }
-  return response('No reconocí esa instrucción. Indica una sección, por ejemplo: abre inicio de sesión, registro, biblioteca, mis cursos, mis notas o mi horario.')
+  return { ...response('No reconocí esa instrucción. Indica una sección, por ejemplo: abre inicio de sesión, registro, biblioteca, mis cursos, mis notas o mi horario.'), unrecognized: true }
 }
 
-export const loginFollowUp: LocalCommandState = { confirmation: login }

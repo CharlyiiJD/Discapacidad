@@ -53,7 +53,7 @@ export default function IniciarSesion() {
         onSubmit={handleSubmit}
       >
         <div className="auth-field">
-          <label htmlFor="login-email">Correo electrónico</label>
+          <label htmlFor="login-email">Correo institucional</label>
           <input
             id="login-email"
             name="correo"
@@ -64,7 +64,7 @@ export default function IniciarSesion() {
             aria-describedby="login-email-help"
           />
           <p id="login-email-help" className="screen-reader-only">
-            Ingresa el correo electrónico de tu cuenta. Campo obligatorio.
+            Ingresa tu correo institucional @uncp.edu.pe. Campo obligatorio. No se usan captchas ni pruebas visuales.
           </p>
         </div>
 

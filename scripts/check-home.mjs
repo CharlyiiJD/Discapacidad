@@ -43,7 +43,7 @@ try {
     assert.equal(await page.locator('main').evaluate((node) => node === document.activeElement), true)
     for (let slide = 0; slide < 3; slide++) {
       const active = page.locator('.university-hero .swiper-slide-active')
-      assert.equal(await active.locator('h2').innerText(), ['My-University', 'Educaci\u00f3n para todos', 'Conocimiento que transforma'][slide])
+      assert.equal(await active.locator('h2').innerText(), ['UNCP Accesible', 'Educaci\u00f3n para todos', 'Conocimiento que transforma'][slide])
       const copy = await active.locator('.hero-copy').boundingBox()
       const controls = await page.locator('.hero-controls').boundingBox()
       if (width <= 760) assert.ok(copy.y + copy.height <= controls.y, `Hero text overlaps controls on slide ${slide + 1} at ${width}`)

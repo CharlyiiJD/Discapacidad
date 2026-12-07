@@ -21,7 +21,7 @@ export default function AuthDialog({ mode, onDismiss }: AuthDialogProps) {
     const previousOverflow = document.body.style.overflow
     const previousTitle = document.title
     document.body.style.overflow = 'hidden'
-    document.title = `${title} | My-University`
+    document.title = `${title} | UNCP Accesible`
     dialog.showModal()
     return () => {
       dialog.close()
@@ -42,7 +42,7 @@ export default function AuthDialog({ mode, onDismiss }: AuthDialogProps) {
       }}
     >
       <button type="button" className="auth-icon-button auth-close" onClick={onDismiss} aria-label={`Cerrar ventana de ${title.toLowerCase()}`} title="Cerrar ventana"><X size={22} aria-hidden="true" /></button>
-      <img className="auth-logo" src={mainLogo} alt="Logotipo de My-University" />
+      <img className="auth-logo" src={mainLogo} alt="Logotipo de UNCP Accesible" />
       <h2 id="auth-title">{title}</h2>
       {mode === 'registro' ? <RegistroForm /> : <IniciarSesion />}
     </dialog>

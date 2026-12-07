@@ -15,20 +15,21 @@ const shortcuts = [
 ]
 
 const news = [
-  { title: 'Un campus que se construye para todas las personas', category: 'COMUNIDAD', date: '2026-10-08', displayDate: '8 oct. 2026', image: 'photo-1523240795612-9a054b0db644', text: 'Nuestra comunidad propone nuevos espacios de encuentro y recursos de apoyo. La participación de estudiantes, docentes y personal permite identificar barreras y pensar juntos en una universidad más accesible.' },
-  { title: 'Ideas que conectan la investigación con la comunidad', category: 'INVESTIGACIÓN', date: '2026-10-06', displayDate: '6 oct. 2026', image: 'photo-1507842217343-583bb7270b66', text: 'Los proyectos interdisciplinarios abren nuevas conversaciones sobre los desafíos de nuestro entorno. Compartir experiencias y conocimiento es el primer paso para transformar una idea en una oportunidad.' },
-  { title: 'Nuevos espacios para aprender y compartir', category: 'VIDA UNIVERSITARIA', date: '2026-10-02', displayDate: '2 oct. 2026', image: 'photo-1523240795612-9a054b0db644', text: 'Talleres, grupos de estudio y actividades culturales se suman a los espacios de encuentro universitario. Una invitación a descubrir intereses, colaborar y formar parte de nuestra comunidad.' },
-  { title: 'Nuevas oportunidades de orientación académica', category: 'ESTUDIANTES', date: '2026-09-29', displayDate: '29 sep. 2026', image: 'photo-1521737711867-e3b97375f902', text: 'Los espacios de orientación reúnen a estudiantes y equipos de apoyo para conversar sobre sus intereses, conocer recursos y preparar sus próximos pasos en la universidad.' },
-  { title: 'La biblioteca abre nuevas rutas al conocimiento', category: 'APRENDIZAJE', date: '2026-09-25', displayDate: '25 sep. 2026', image: 'photo-1507842217343-583bb7270b66', text: 'Lecturas, encuentros y recursos de estudio acompañan a nuestra comunidad. La biblioteca invita a explorar sus colecciones y compartir nuevas preguntas en un espacio abierto al aprendizaje.' },
-  { title: 'Proyectos que nacen del trabajo en equipo', category: 'INNOVACIÓN', date: '2026-09-21', displayDate: '21 sep. 2026', image: 'photo-1581092921461-eab62e97a780', text: 'La colaboración entre distintas áreas de estudio permite desarrollar proyectos, experimentar y encontrar soluciones. Nuestra comunidad comparte experiencias para seguir aprendiendo en equipo.' },
+  { title: 'Un campus que se construye para todas las personas', category: 'COMUNIDAD', date: '2026-10-08', displayDate: '8 oct. 2026', image: '/images/uncp-facultad-medicina.jpg', text: 'Nuestra comunidad propone nuevos espacios de encuentro y recursos de apoyo. La participación de estudiantes, docentes y personal permite identificar barreras y pensar juntos en una universidad más accesible.' },
+  { title: 'Ideas que conectan la investigación con la comunidad', category: 'INVESTIGACIÓN', date: '2026-10-06', displayDate: '6 oct. 2026', image: 'photo-1532094349884-543bc11b234d', text: 'Los proyectos interdisciplinarios abren nuevas conversaciones sobre los desafíos de nuestro entorno. Compartir experiencias y conocimiento es el primer paso para transformar una idea en una oportunidad.' },
+  { title: 'Nuevos espacios para aprender y compartir', category: 'VIDA UNIVERSITARIA', date: '2026-10-02', displayDate: '2 oct. 2026', image: 'photo-1556761175-b413da4baf72', text: 'Talleres, grupos de estudio y actividades culturales se suman a los espacios de encuentro universitario. Una invitación a descubrir intereses, colaborar y formar parte de nuestra comunidad.' },
+  { title: 'Nuevas oportunidades de orientación académica', category: 'ESTUDIANTES', date: '2026-09-29', displayDate: '29 sep. 2026', image: 'photo-1531482615713-2afd69097998', text: 'Los espacios de orientación reúnen a estudiantes y equipos de apoyo para conversar sobre sus intereses, conocer recursos y preparar sus próximos pasos en la universidad.' },
+  { title: 'La biblioteca abre nuevas rutas al conocimiento', category: 'APRENDIZAJE', date: '2026-09-25', displayDate: '25 sep. 2026', image: 'photo-1505664194779-8beaceb93744', text: 'Lecturas, encuentros y recursos de estudio acompañan a nuestra comunidad. La biblioteca invita a explorar sus colecciones y compartir nuevas preguntas en un espacio abierto al aprendizaje.' },
+  { title: 'Proyectos que nacen del trabajo en equipo', category: 'INNOVACIÓN', date: '2026-09-21', displayDate: '21 sep. 2026', image: 'photo-1600880292203-757bb62b4baf', text: 'La colaboración entre distintas áreas de estudio permite desarrollar proyectos, experimentar y encontrar soluciones. Nuestra comunidad comparte experiencias para seguir aprendiendo en equipo.' },
 ]
 
 const imageDescriptions: Record<string, string> = {
-  'photo-1581092921461-eab62e97a780': 'Persona examinando una muestra con un microscopio en un laboratorio de investigación',
-  'photo-1576091160399-112ba8d25d1d': 'Profesional de salud con estetoscopio consultando información en un teléfono',
-  'photo-1521737711867-e3b97375f902': 'Equipo de personas reunidas alrededor de una mesa con computadoras para colaborar',
-  'photo-1523240795612-9a054b0db644': 'Estudiantes compartiendo ideas y materiales de estudio frente a estanterías de una biblioteca',
-  'photo-1507842217343-583bb7270b66': 'Estanterías de una biblioteca organizadas en varios niveles y llenas de libros',
+  '/images/uncp-facultad-medicina.jpg': 'Edificio de la Facultad de Medicina Humana de la UNCP con fachada blanca y paneles lilas',
+  'photo-1532094349884-543bc11b234d': 'Matraces y tubos de ensayo de vidrio sobre una mesa de laboratorio de investigación',
+  'photo-1556761175-b413da4baf72': 'Estudiantes conversando y trabajando juntos en un espacio de estudio compartido con computadoras',
+  'photo-1531482615713-2afd69097998': 'Dos estudiantes revisando juntos el contenido de una computadora durante una sesión de orientación',
+  'photo-1505664194779-8beaceb93744': 'Biblioteca clásica con estanterías de madera llenas de libros y bustos esculpidos',
+  'photo-1600880292203-757bb62b4baf': 'Dos colegas chocando las manos para celebrar un logro junto a una laptop en una mesa de trabajo',
 }
 
 const events = [
@@ -37,7 +38,7 @@ const events = [
   { day: '05', month: 'NOV', title: 'Feria de proyectos', text: 'Ideas y soluciones creadas por nuestra comunidad.', time: '09:00', place: 'Plaza del campus', date: '2026-11-05' },
 ]
 
-const photo = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=80`
+const photo = (id: string) => id.startsWith('/') ? id : `https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=80`
 
 export default function Inicio() {
   const [selectedNews, setSelectedNews] = useState<(typeof news)[number] | null>(null)

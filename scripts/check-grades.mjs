@@ -65,7 +65,8 @@ try {
             assert.equal(url.searchParams.get('matricula.estudiante_id'), `eq.${studentId}`)
             await route.fulfill({ json: saved ? [saved] : [] })
           }
-        } else throw new Error(`Tabla inesperada: ${table}`)
+        } else if (table === 'comunicados') await route.fulfill({ json: [] })
+        else throw new Error(`Tabla inesperada: ${table}`)
       })
       const page = await context.newPage()
       const errors = []
@@ -73,7 +74,7 @@ try {
       await page.goto('http://127.0.0.1:5173/#servicios', { waitUntil: 'networkidle' })
       await page.locator('.navigation-link[href="#iniciar-sesion"]').click()
       const dialog = page.getByRole('dialog', { name: 'Iniciar sesión', exact: true })
-      await dialog.getByLabel('Correo electrónico', { exact: true }).fill(user.email)
+      await dialog.getByLabel('Correo institucional', { exact: true }).fill(user.email)
       await dialog.getByLabel('Contraseña', { exact: true }).fill('password-de-prueba')
       await dialog.getByRole('button', { name: 'Iniciar sesión', exact: true }).click()
       await expect(page.locator('#auth-dialog')).toHaveCount(0)

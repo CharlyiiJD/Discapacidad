@@ -6,14 +6,15 @@ type AcademicLayoutProps = {
   currentPage: string
   pageLabel: string
   authOpen: boolean
+  banner?: ReactNode
 }
 
-export default function AcademicLayout({ children, currentPage, pageLabel, authOpen }: AcademicLayoutProps) {
+export default function AcademicLayout({ children, currentPage, pageLabel, authOpen, banner }: AcademicLayoutProps) {
   const mainRef = useRef<HTMLElement>(null)
   const previousPage = useRef(currentPage)
 
   useEffect(() => {
-    document.title = `${pageLabel} | My-University`
+    document.title = `${pageLabel} | UNCP Accesible`
     if (previousPage.current !== currentPage) {
       mainRef.current?.focus({ preventScroll: true })
       previousPage.current = currentPage
@@ -45,6 +46,7 @@ export default function AcademicLayout({ children, currentPage, pageLabel, authO
         Saltar al contenido principal
       </a>
       <Navbar currentPage={currentPage} authOpen={authOpen} />
+      {banner}
       <main
         ref={mainRef}
         id="contenido-principal"

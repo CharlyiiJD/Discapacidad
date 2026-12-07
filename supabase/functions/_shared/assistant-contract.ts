@@ -1,11 +1,13 @@
-export const publicPages = ['inicio', 'servicios', 'accesibilidad', 'biblioteca', 'contacto'] as const
+export const publicPages = ['inicio', 'servicios', 'accesibilidad', 'biblioteca', 'contacto', 'comunicados', 'orientacion', 'barreras', 'ajustes'] as const
 export const academicSections = ['mis-cursos', 'mis-notas', 'mi-horario', 'mis-creditos', 'matricula'] as const
+export const pageSections = ['programas', 'comunidad', 'noticias', 'eventos', 'orientacion-academica', 'becas', 'apoyo-estudiantes', 'soporte-tecnologico', 'atencion-consultas', 'herramientas-accesibles', 'recursos-accesibles', 'preguntas-frecuentes', 'alertas-phishing', 'comunicados-publicados'] as const
 export const formFields = ['register-name', 'register-surname', 'register-email', 'register-password', 'register-confirmation', 'login-email', 'login-password', 'contact-name', 'contact-email', 'contact-message'] as const
 export const writableFields = ['register-name', 'register-surname', 'register-email', 'login-email', 'contact-name', 'contact-email', 'contact-message'] as const
 const simpleActions = ['open_registration', 'open_login', 'go_back', 'get_current_page_info', 'explain_form', 'get_student_courses', 'get_student_schedule', 'get_student_grades', 'get_student_credits', 'get_enrollment_status', 'sign_out', 'stop_listening', 'stop_speaking', 'mute_voice', 'unmute_voice', 'read_current_section', 'next_form_field', 'previous_form_field'] as const
 export type AssistantAction =
   | { name: 'close_auth_dialog'; arguments: { mode: 'registro' | 'iniciar-sesion' | 'actual' } }
   | { name: 'navigate_to_page'; arguments: { page: typeof publicPages[number] } }
+  | { name: 'navigate_to_section'; arguments: { section: typeof pageSections[number] } }
   | { name: 'open_academic_section'; arguments: { section: typeof academicSections[number] } }
   | { name: 'focus_form_field'; arguments: { field: typeof formFields[number] } }
   | { name: 'fill_form_field'; arguments: { field: typeof writableFields[number]; value: string } }
@@ -22,6 +24,7 @@ export function parseAction(value: unknown): AssistantAction {
   const args = value.arguments
   if (value.name === 'close_auth_dialog' && exactKeys(args, ['mode']) && member(args.mode, ['registro', 'iniciar-sesion', 'actual'])) return value as AssistantAction
   if (value.name === 'navigate_to_page' && exactKeys(args, ['page']) && member(args.page, publicPages)) return value as AssistantAction
+  if (value.name === 'navigate_to_section' && exactKeys(args, ['section']) && member(args.section, pageSections)) return value as AssistantAction
   if (value.name === 'open_academic_section' && exactKeys(args, ['section']) && member(args.section, academicSections)) return value as AssistantAction
   if (value.name === 'focus_form_field' && exactKeys(args, ['field']) && member(args.field, formFields)) return value as AssistantAction
   if (value.name === 'fill_form_field' && exactKeys(args, ['field', 'value']) && member(args.field, writableFields) && typeof args.value === 'string' && args.value.length > 0 && args.value.length <= (args.field === 'contact-message' ? 1000 : 254)) return value as AssistantAction

@@ -5,6 +5,11 @@ export const navigationItems = [
     accessibleLabel: 'Inicio, bot\u00f3n para ir a la p\u00e1gina principal',
   },
   {
+    id: 'comunicados',
+    label: 'Comunicados',
+    accessibleLabel: 'Comunicados, botón para ir a los comunicados y alertas oficiales',
+  },
+  {
     id: 'servicios',
     label: 'Servicios',
     accessibleLabel: 'Servicios, bot\u00f3n para ir a la secci\u00f3n de servicios',

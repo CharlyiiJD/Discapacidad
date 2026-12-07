@@ -8,24 +8,24 @@ import 'swiper/css/a11y'
 
 const slides = [
   {
-    image: 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=2400&q=85',
-    alt: 'Edificio universitario rodeado de jardines y espacios abiertos',
-    title: 'My-University',
+    image: '/images/uncp-campus.jpg',
+    alt: 'Puerta principal de la Universidad Nacional del Centro del Perú con su edificio de vidrio azul al fondo',
+    title: 'UNCP Accesible',
     subtitle: 'Tu futuro empieza con una oportunidad.',
     description: 'Una comunidad para aprender, descubrir y construir un futuro con oportunidades para todas las personas.',
     action: 'Explorar programas', target: '#programas', accessibleLabel: 'Botón para explorar programas de nuestra universidad',
   },
   {
-    image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2400&q=85',
-    alt: 'Estudiantes reunidos para compartir ideas en una biblioteca',
+    image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=2400&q=85',
+    alt: 'Grupo de estudiantes sonriendo mientras trabajan juntos con sus laptops en una mesa',
     title: 'Educación para todos',
     subtitle: 'El talento no tiene barreras.',
     description: 'Acompañamiento, recursos accesibles y una comunidad que crece contigo en cada etapa de tu formación.',
     action: 'Conocer nuestros servicios', target: '#servicios', accessibleLabel: 'Botón para conocer nuestros servicios de apoyo a estudiantes',
   },
   {
-    image: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=2400&q=85',
-    alt: 'Biblioteca con estanterías de libros y espacios de estudio',
+    image: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=2400&q=85',
+    alt: 'Pasillo de una biblioteca con estanterías llenas de libros iluminado por lámparas colgantes',
     title: 'Conocimiento que transforma',
     subtitle: 'Ideas de hoy, cambios de mañana.',
     description: 'Explora nuevas preguntas, comparte tus ideas y encuentra el espacio para convertirlas en proyectos.',
@@ -49,7 +49,7 @@ export default function HeroCarousel() {
   return (
     <section
       className="university-hero"
-      aria-label="Carrusel de novedades de My-University"
+      aria-label="Carrusel de novedades de UNCP Accesible"
       aria-roledescription="carrusel"
     >
       <Swiper
