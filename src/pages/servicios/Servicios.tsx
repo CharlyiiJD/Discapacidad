@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, GraduationCap, HeartHandshake, Laptop, MessagesSquare, Compass } from 'lucide-react'
+import { ArrowRight, FileCheck2, BookOpen, GraduationCap, HeartHandshake, Laptop, MessagesSquare, Compass } from 'lucide-react'
 import '../sections.css'
 
 const services = [
@@ -7,6 +7,7 @@ const services = [
   { id: 'servicio-becas', Icon: GraduationCap, title: 'Becas y oportunidades', description: 'Conoce las opciones de apoyo y consulta los requisitos para postular a una beca.' },
   { id: 'servicio-apoyo', Icon: HeartHandshake, title: 'Apoyo a estudiantes', description: 'Cuéntanos qué necesitas para participar en tus actividades académicas y recibir orientación.' },
   { id: 'servicio-soporte', Icon: Laptop, title: 'Soporte tecnológico', description: 'Consulta sobre el acceso al portal, las plataformas de estudio y los recursos tecnológicos.' },
+  { id: 'servicio-tramites', Icon: FileCheck2, title: 'Trámites académicos', description: 'Solicita tu constancia de estudios en 3 pasos, con revisión antes de enviar y teclado Braille virtual.' },
   { id: 'servicio-consultas', Icon: MessagesSquare, title: 'Atención y consultas', description: 'Prepara una consulta o comparte tus dudas para encontrar el servicio que necesitas.' },
 ]
 
@@ -24,9 +25,13 @@ export default function Servicios() {
               <div>
                 <h3 id={id} tabIndex={-1}>{title}</h3>
                 <p>{description}</p>
+                {title === 'Trámites académicos' ? (
+                  <a className="section-action" href="#tramites">Solicitar constancia de estudios<ArrowRight size={18} aria-hidden="true" /></a>
+                ) : (
                 <a className="section-action" href={title === 'Biblioteca y recursos' ? '#biblioteca' : '#contacto'} aria-label={title === 'Biblioteca y recursos' ? 'Explorar biblioteca, consultar libros y materiales PDF para leer en línea o descargar' : `Solicitar información sobre ${title}, ir al formulario de contacto`}>
                   {title === 'Biblioteca y recursos' ? 'Explorar biblioteca' : 'Solicitar información'}<ArrowRight size={18} aria-hidden="true" />
                 </a>
+                )}
               </div>
             </li>
           ))}

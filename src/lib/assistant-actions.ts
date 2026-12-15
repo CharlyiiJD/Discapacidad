@@ -14,16 +14,18 @@ export const fieldNames: Record<string, string> = {
 }
 export function currentAssistantPage() {
   const value = window.location.hash.slice(1) || 'inicio'
-  const allowed = ['inicio', 'servicios', 'accesibilidad', 'biblioteca', 'contacto', 'comunicados', 'orientacion', 'barreras', 'ajustes', 'registro', 'iniciar-sesion', 'portal', 'portal/mis-cursos', 'portal/mis-notas', 'portal/mi-horario', 'portal/mis-creditos', 'portal/matricula']
+  const allowed = ['inicio', 'servicios', 'accesibilidad', 'biblioteca', 'contacto', 'comunicados', 'orientacion', 'barreras', 'ajustes', 'tramites', 'registro', 'iniciar-sesion', 'portal', 'portal/mis-cursos', 'portal/mis-notas', 'portal/mi-horario', 'portal/mis-creditos', 'portal/matricula']
   return allowed.includes(value) ? value : 'inicio'
 }
 const result = (text: string, dismiss = false, context = text): ActionResult => ({ text, dismiss, context })
-const pageLabels: Record<string, string> = { accesibilidad: 'Accesibilidad y ayuda', comunicados: 'Comunicados', orientacion: 'Orientación en el campus', barreras: 'Reporte de barreras', ajustes: 'Ajustes razonables' }
+const pageLabels: Record<string, string> = { accesibilidad: 'Accesibilidad y ayuda', comunicados: 'Comunicados', orientacion: 'Orientación en el campus', barreras: 'Reporte de barreras', ajustes: 'Ajustes razonables', tramites: 'Trámites, solicitud de constancia de estudios' }
 const sectionTargets = {
   programas: ['inicio', 'programs-title', 'programas'], comunidad: ['inicio', 'community-title', 'comunidad'], noticias: ['inicio', 'news-title', 'noticias'], eventos: ['inicio', 'events-title', 'eventos'],
   'orientacion-academica': ['servicios', 'servicio-orientacion', 'orientación académica'], becas: ['servicios', 'servicio-becas', 'becas y oportunidades'], 'apoyo-estudiantes': ['servicios', 'servicio-apoyo', 'apoyo a estudiantes'], 'soporte-tecnologico': ['servicios', 'servicio-soporte', 'soporte tecnológico'], 'atencion-consultas': ['servicios', 'servicio-consultas', 'atención y consultas'],
   'herramientas-accesibles': ['accesibilidad', 'accessibility-modules-title', 'herramientas de accesibilidad'], 'recursos-accesibles': ['accesibilidad', 'accessibility-resources-title', 'recursos y apoyo'], 'preguntas-frecuentes': ['accesibilidad', 'accessibility-faq-title', 'preguntas frecuentes'],
   'alertas-phishing': ['comunicados', 'alert-settings-title', 'alertas de phishing'], 'comunicados-publicados': ['comunicados', 'published-title', 'comunicados publicados'],
+  'atajos-teclado': ['accesibilidad', 'accessibility-shortcuts-title', 'los atajos de teclado'], 'criterios-wcag': ['accesibilidad', 'accessibility-wcag-title', 'los criterios WCAG aplicados'],
+  'teclado-braille': ['tramites', 'tramite-teclado-braille', 'el trámite, en el botón del teclado Braille. Pulsa Enter para desplegarlo'],
 } as const
 export async function waitForElement(id: string, signal: AbortSignal): Promise<HTMLElement> {
   for (let attempt = 0; attempt < 40; attempt++) {
@@ -58,6 +60,15 @@ export async function executeAssistantAction(input: AssistantAction, userId: str
     for (let attempt = 0; attempt < 40 && dialog.isConnected; attempt++) { signal.throwIfAborted(); await new Promise((resolve) => setTimeout(resolve, 25)) }
     if (dialog.isConnected) throw new Error('No se pudo cerrar el formulario.')
     return result('He cerrado el formulario. Has vuelto a la página anterior.')
+  }
+  if (action.name === 'open_accessibility_panel' || action.name === 'close_accessibility_panel') {
+    const opening = action.name === 'open_accessibility_panel'
+    const panel = document.querySelector<HTMLDialogElement>('#a11y-panel')
+    if (!panel) return result('El panel de accesibilidad no está disponible.')
+    if (panel.open === opening) return result(opening ? 'El panel de accesibilidad ya está abierto.' : 'El panel de accesibilidad no está abierto.')
+    if (opening && document.querySelector('dialog[open]')) return result('Cierra primero la ventana que está abierta.')
+    document.querySelector<HTMLButtonElement>(opening ? '.a11y-trigger' : '#a11y-panel .access-icon')?.click()
+    return result(opening ? 'He abierto el panel de accesibilidad. Usa Tab para recorrer el tamaño de letra, el contraste, el modo oscuro y la lectura. Escape lo cierra.' : 'He cerrado el panel de accesibilidad.', true)
   }
   if (action.name === 'read_current_section') {
     const section = activeContentDialog() ?? document.getElementById('portal-content') ?? document.getElementById('contenido-principal')

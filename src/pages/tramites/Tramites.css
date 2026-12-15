@@ -1,0 +1,28 @@
+.tramite-page { max-width: 880px; }
+.tramite-page .module-panel > h2:focus-visible, .tramite-success h2:focus-visible { outline: 3px solid #196a44; outline-offset: 4px; }
+.tramite-progress { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: none; }
+.tramite-progress li { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 10px 12px; border: 1px solid #c3ccd5; border-radius: 4px; font-size: 14px; line-height: 1.4; color: #46586b; }
+.tramite-progress li.is-current { border: 2px solid #196a44; background: #ebf7f1; color: #135034; font-weight: 700; }
+.tramite-progress li.is-done { color: #26313d; }
+.tramite-progress-number { display: inline-grid; place-items: center; flex-shrink: 0; width: 30px; height: 30px; border: 2px solid currentColor; border-radius: 50%; font-weight: 700; }
+.tramite-progress .is-current .tramite-progress-number, .tramite-progress .is-done .tramite-progress-number { background: #196a44; border-color: #196a44; color: #fff; }
+.tramite-error-summary { padding: 16px 18px; border: 3px solid #a02c30; border-radius: 4px; background: #fcf0f1; color: #82313d; }
+.tramite-error-summary:focus { outline: 3px solid #26313d; outline-offset: 3px; }
+.tramite-error-summary h3 { margin: 0 0 8px; font-size: 18px; color: #8a1725; }
+.tramite-error-summary ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.tramite-error-summary a { display: inline-block; min-height: 24px; color: #8a1725; font-weight: 700; text-decoration: underline; line-height: 1.6; }
+.tramite-review { padding: 16px 18px; border: 1px solid #dce3e9; border-radius: 6px; }
+.tramite-review-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.tramite-review-heading h3 { margin: 0; font-size: 18px; }
+.tramite-review-heading .module-button { min-height: 44px; padding: 8px 14px; width: auto; }
+.tramite-summary { display: grid; gap: 10px; margin: 0; }
+.tramite-summary > div { display: grid; grid-template-columns: minmax(140px, 220px) minmax(0, 1fr); gap: 12px; padding-bottom: 8px; border-bottom: 1px solid #dce3e9; }
+.tramite-summary dt { font-weight: 700; color: #26313d; }
+.tramite-summary dd { margin: 0; overflow-wrap: anywhere; }
+.tramite-code { font-size: 22px; font-weight: 700; letter-spacing: 0.04em; color: #135034; }
+.tramite-success h2 { display: flex; align-items: center; gap: 10px; color: #135034; }
+.tramite-actions { justify-content: space-between; }
+@media (max-width: 600px) {
+  .tramite-progress { grid-template-columns: 1fr; }
+  .tramite-summary > div { grid-template-columns: 1fr; gap: 2px; }
+}

@@ -1,9 +1,9 @@
-export const publicPages = ['inicio', 'servicios', 'accesibilidad', 'biblioteca', 'contacto', 'comunicados', 'orientacion', 'barreras', 'ajustes'] as const
+export const publicPages = ['inicio', 'servicios', 'accesibilidad', 'biblioteca', 'contacto', 'comunicados', 'orientacion', 'barreras', 'ajustes', 'tramites'] as const
 export const academicSections = ['mis-cursos', 'mis-notas', 'mi-horario', 'mis-creditos', 'matricula'] as const
-export const pageSections = ['programas', 'comunidad', 'noticias', 'eventos', 'orientacion-academica', 'becas', 'apoyo-estudiantes', 'soporte-tecnologico', 'atencion-consultas', 'herramientas-accesibles', 'recursos-accesibles', 'preguntas-frecuentes', 'alertas-phishing', 'comunicados-publicados'] as const
+export const pageSections = ['programas', 'comunidad', 'noticias', 'eventos', 'orientacion-academica', 'becas', 'apoyo-estudiantes', 'soporte-tecnologico', 'atencion-consultas', 'herramientas-accesibles', 'recursos-accesibles', 'preguntas-frecuentes', 'alertas-phishing', 'comunicados-publicados', 'atajos-teclado', 'criterios-wcag', 'teclado-braille'] as const
 export const formFields = ['register-name', 'register-surname', 'register-email', 'register-password', 'register-confirmation', 'login-email', 'login-password', 'contact-name', 'contact-email', 'contact-message'] as const
 export const writableFields = ['register-name', 'register-surname', 'register-email', 'login-email', 'contact-name', 'contact-email', 'contact-message'] as const
-const simpleActions = ['open_registration', 'open_login', 'go_back', 'get_current_page_info', 'explain_form', 'get_student_courses', 'get_student_schedule', 'get_student_grades', 'get_student_credits', 'get_enrollment_status', 'sign_out', 'stop_listening', 'stop_speaking', 'mute_voice', 'unmute_voice', 'read_current_section', 'next_form_field', 'previous_form_field'] as const
+const simpleActions = ['open_registration', 'open_login', 'go_back', 'get_current_page_info', 'explain_form', 'get_student_courses', 'get_student_schedule', 'get_student_grades', 'get_student_credits', 'get_enrollment_status', 'sign_out', 'stop_listening', 'stop_speaking', 'mute_voice', 'unmute_voice', 'read_current_section', 'next_form_field', 'previous_form_field', 'open_accessibility_panel', 'close_accessibility_panel'] as const
 export type AssistantAction =
   | { name: 'close_auth_dialog'; arguments: { mode: 'registro' | 'iniciar-sesion' | 'actual' } }
   | { name: 'navigate_to_page'; arguments: { page: typeof publicPages[number] } }

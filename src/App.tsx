@@ -9,6 +9,7 @@ import Comunicados from './pages/comunicados/Comunicados'
 import Orientacion from './pages/orientacion/Orientacion'
 import Barreras from './pages/barreras/Barreras'
 import Ajustes from './pages/ajustes/Ajustes'
+import Tramites from './pages/tramites/Tramites'
 import PhishingAlerts from './components/comunicados/PhishingAlerts'
 import { useAuth } from './context/auth-context'
 import AuthDialog, { type AuthMode } from './components/auth/AuthDialog'
@@ -27,6 +28,7 @@ const pages = {
   orientacion: Orientacion,
   barreras: Barreras,
   ajustes: Ajustes,
+  tramites: Tramites,
 }
 
 const extraLabels: Partial<Record<keyof typeof pages, string>> = {
@@ -35,6 +37,7 @@ const extraLabels: Partial<Record<keyof typeof pages, string>> = {
   orientacion: 'Orientación en el campus',
   barreras: 'Reporte de barreras',
   ajustes: 'Ajustes razonables',
+  tramites: 'Solicitar constancia de estudios',
 }
 
 type PageId = keyof typeof pages

@@ -17,6 +17,9 @@ Ejemplos:
 - «Abre el modal de iniciar sesión», «Quiero ingresar» o «Abre el login».
 - «Quiero registrarme», «Deseo crear una cuenta» o «Soy nuevo y necesito inscribirme».
 - «Abre biblioteca», «Abre servicios», «Llévame a ayuda», «Abre contacto» o «Ve al inicio».
+- «Abre trámites», «Quiero solicitar una constancia de estudios» o «Necesito una constancia».
+- «Abre el teclado braille», «Atajos de teclado» o «Criterios WCAG» llevan a esas secciones.
+- «Abre el panel de accesibilidad», «Alto contraste», «Modo oscuro» o «Tamaño de letra» abren el panel, donde se cambia el ajuste; «Cierra el panel de accesibilidad» lo cierra.
 - «Abre matrícula», «Abre mis cursos», «Abre mis notas», «Abre mi horario» o «Abre mis créditos».
 - «Lee mis cursos», «Consulta mis notas», «¿Cuál es mi horario?» o «Estado de mi matrícula».
 - «¿Dónde puedo consultar mis notas?» ofrece abrir la sección; «Sí» acepta y «No» cancela.

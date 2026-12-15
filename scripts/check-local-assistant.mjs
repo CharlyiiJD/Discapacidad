@@ -16,6 +16,14 @@ for (const [phrase, section] of [
   ['Orientación académica de servicios', 'orientacion-academica'], ['Quiero ver las becas', 'becas'], ['Apoyo a estudiantes', 'apoyo-estudiantes'], ['Soporte tecnológico', 'soporte-tecnologico'], ['Atención y consultas', 'atencion-consultas'],
   ['Herramientas de accesibilidad', 'herramientas-accesibles'], ['Recursos y apoyo', 'recursos-accesibles'], ['Preguntas frecuentes de accesibilidad', 'preguntas-frecuentes'], ['Alertas de phishing', 'alertas-phishing'], ['Comunicados publicados', 'comunicados-publicados'],
 ]) expectAction(phrase, 'navigate_to_section', { section })
+for (const phrase of ['Abre trámites', 'Llévame a trámites', 'Quiero solicitar una constancia de estudios', 'Necesito una constancia', 'Trámite']) expectAction(phrase, 'navigate_to_page', { page: 'tramites' })
+for (const phrase of ['Abre ajustes razonables', 'Constancia de ajustes razonables', 'Examen en braille']) {
+  expectAction(phrase, 'navigate_to_page', { page: 'ajustes' })
+}
+expectAction('Abre accesibilidad', 'navigate_to_page', { page: 'accesibilidad' })
+for (const [phrase, section] of [['Atajos de teclado', 'atajos-teclado'], ['Muéstrame los atajos', 'atajos-teclado'], ['Criterios WCAG', 'criterios-wcag'], ['Ver criterios de accesibilidad', 'criterios-wcag'], ['Abre el teclado braille', 'teclado-braille'], ['Quiero escribir en braille', 'teclado-braille'], ['Teclado braille del trámite', 'teclado-braille']]) expectAction(phrase, 'navigate_to_section', { section })
+for (const phrase of ['Abre el panel de accesibilidad', 'Ajustes de accesibilidad', 'Activa el alto contraste', 'Modo oscuro', 'Cambiar el tamaño de letra', 'Letra más grande']) expectAction(phrase, 'open_accessibility_panel')
+expectAction('Cierra el panel de accesibilidad', 'close_accessibility_panel')
 assert.equal(interpretLocalCommand('Abre becas y biblioteca', 'inicio').state.choices?.length, 2)
 for (const [label, section] of [['mis cursos', 'mis-cursos'], ['mis notas', 'mis-notas'], ['mi horario', 'mi-horario'], ['mis créditos', 'mis-creditos'], ['matrícula', 'matricula']]) expectAction(`Abre ${label}`, 'open_academic_section', { section })
 expectAction('Lee mis cursos', 'get_student_courses')

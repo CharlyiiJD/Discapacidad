@@ -20,6 +20,17 @@ Prueba automatizada: `npm run dev` y luego `node scripts/check-modules.mjs` (Edg
 | **RF-05 Reporte de barreras** | `#barreras`: dictado por voz (Web Speech API), ubicación GPS automática y categoría, que define la oficina responsable. El personal filtra por oficina, cambia el estado y exporta un CSV para la **OMAPED** con los reportes de vía pública. | La prueba verifica que se envían ubicación y oficina, y que existe la exportación para la OMAPED. |
 | **RF-06 Ajustes razonables** | `#ajustes`: registro único. Se crea una notificación por cada curso matriculado con su docente, y una constancia (código `AR-AAAA-XXXXXXXX`) descargable e imprimible para la **Defensoría Universitaria**. El docente confirma la lectura. | La prueba verifica que el consentimiento es obligatorio, que el docente es notificado y que no recibe el detalle personal. |
 
+## Consigna del curso (Grupo 1: ceguera total), app web
+
+Prueba automatizada: `node scripts/check-tramite.mjs` (axe WCAG 2.2 AA a 1440 px y 320 px, tema claro, oscuro y de alto contraste).
+
+| Requisito | Implementación |
+|---|---|
+| Trámite en 3 pasos | `#tramites` (`src/pages/tramites/Tramites.tsx`): datos → detalles → resumen y confirmación. Resumen de errores (`role="alert"`) con enlaces a cada campo, `aria-invalid`, foco al título de cada paso y éxito anunciado con `aria-live`. |
+| Panel de accesibilidad (Alt + A) | `src/components/accessibility/AccessibilityPanel.tsx`: tamaño de letra (100–200 %), alto contraste, modo oscuro, reducir animaciones (respeta `prefers-reduced-motion`) y leer la página en voz alta. Se guarda en `localStorage` con try/catch (`src/lib/display-settings.ts`); temas en `src/display-themes.css`. |
+| Teclado Braille virtual | `src/components/accessibility/BrailleKeyboard.tsx` y `src/lib/braille.ts`: 6 puntos con F D S J K L (signografía española, mayúscula 4-6, número 3-4-5-6) y botones táctiles. Disponible en «Nombres y apellidos» y «Motivo» del trámite. |
+| Página de accesibilidad | `#accesibilidad`: tablas de criterios WCAG 2.2 aplicados y de atajos de teclado. |
+
 ## Requisitos no funcionales
 
 | Requisito | Implementación |

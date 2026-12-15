@@ -1,0 +1,27 @@
+.braille { display: grid; gap: 12px; }
+.braille-toggle { justify-self: start; }
+.braille-panel { display: grid; gap: 14px; padding: 16px; border: 1px dashed #6b7886; border-radius: 6px; }
+.braille-panel[hidden] { display: none; }
+.braille-panel kbd, .shortcut-table kbd { display: inline-block; min-width: 1.6em; padding: 0 6px; border: 1px solid #6b7886; border-radius: 3px; background: #f0f3f7; font-family: inherit; font-size: 0.9em; font-weight: 700; text-align: center; }
+.braille-capture { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; min-height: 96px; padding: 14px; border: 2px solid #6b7886; border-radius: 6px; background: #f8fafc; cursor: text; }
+.braille-capture:focus-visible { outline: 3px solid #196a44; outline-offset: 3px; background: #ebf7f1; }
+.braille-cell { display: grid; grid-template-columns: repeat(2, 28px); grid-template-rows: repeat(3, 28px); gap: 6px; }
+.braille-cell-dot, .braille-dot { display: grid; place-items: center; border: 2px solid #46586b; border-radius: 50%; color: #26313d; font-size: 12px; font-weight: 700; }
+.braille-cell-dot.is-on { background: #196a44; border-color: #196a44; color: #fff; }
+/* Puntos 1-2-3 en la columna izquierda y 4-5-6 en la derecha; el orden del DOM (1 a 6) es el orden de tabulación. */
+.braille-cell-dot--1, .braille-dot--1 { grid-column: 1; grid-row: 1; }
+.braille-cell-dot--2, .braille-dot--2 { grid-column: 1; grid-row: 2; }
+.braille-cell-dot--3, .braille-dot--3 { grid-column: 1; grid-row: 3; }
+.braille-cell-dot--4, .braille-dot--4 { grid-column: 2; grid-row: 1; }
+.braille-cell-dot--5, .braille-dot--5 { grid-column: 2; grid-row: 2; }
+.braille-cell-dot--6, .braille-dot--6 { grid-column: 2; grid-row: 3; }
+.braille-preview { display: grid; gap: 4px; min-width: 0; flex: 1 1 180px; }
+.braille-preview-label { font-size: 13px; font-weight: 700; color: #46586b; }
+.braille-preview-text { font-size: 18px; line-height: 1.5; overflow-wrap: anywhere; }
+.braille-manual { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.braille-manual > .module-help { flex-basis: 100%; }
+.braille-dots { display: grid; grid-template-columns: repeat(2, 44px); grid-template-rows: repeat(3, 44px); gap: 8px; }
+.braille-dot { width: 44px; height: 44px; padding: 0; background: #fff; cursor: pointer; font-size: 15px; }
+.braille-dot[aria-pressed='true'] { background: #196a44; border-color: #196a44; color: #fff; }
+.braille-manual-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.braille-status { margin: 0; min-height: 1.5em; font-size: 15px; font-weight: 700; color: #135034; }

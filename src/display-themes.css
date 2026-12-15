@@ -1,0 +1,144 @@
+/*
+ * Temas del panel de accesibilidad (Alt + A).
+ * <html data-theme="dark|contrast" data-font-scale="100|125|150|200" data-reduce-motion="true">
+ * Estrategia: cada elemento hereda el color de texto y queda sin fondo propio, así ningún par
+ * texto/fondo puede quedar por debajo de 4,5:1. Después se devuelve un fondo opaco solo a las
+ * superficies flotantes (diálogos, menús, botones fijos, tarjetas sobre imágenes).
+ *
+ * Ratios (calculados con la fórmula de luminancia relativa de WCAG 2.2):
+ *   Oscuro:  #e8eaed sobre #121417 = 15,31:1 · enlaces #8fd9b6 = 11,22:1 · error #ffb3b3 = 10,85:1
+ *            foco #ffd75e = 13,30:1 · bordes #8a96a3 = 6,13:1 · botón #0b1f16 sobre #8fd9b6 = 10,45:1
+ *   Alto contraste: #ffffff sobre #000000 = 21:1 · enlaces y foco #ffff00 = 19,56:1
+ */
+
+/* ---------- Tamaño de letra (1.4.4): zoom real del diseño para que todo crezca y refluya ---------- */
+html[data-font-scale]:not([data-font-scale='100']) body {
+  zoom: var(--a11y-zoom, 1);
+  min-width: 0;
+}
+
+/* ---------- Reducir animaciones (2.3.3) ---------- */
+html[data-reduce-motion='true'] *,
+html[data-reduce-motion='true'] *::before,
+html[data-reduce-motion='true'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  /* 0s (no 0,01 ms): una transición mínima sigue siendo asíncrona y retrasaría,
+     por ejemplo, que el enlace «Saltar al contenido» aparezca al recibir el foco. */
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+html[data-reduce-motion='true'] { scroll-behavior: auto !important; }
+
+/* ---------- Modo oscuro ---------- */
+html[data-theme='dark'] {
+  --t-bg: #121417;
+  --t-surface: #1c2025;
+  --t-text: #e8eaed;
+  --t-link: #8fd9b6;
+  --t-border: #8a96a3;
+  --t-focus: #ffd75e;
+  --t-error: #ffb3b3;
+  --t-on-accent: #0b1f16;
+  --t-accent: #8fd9b6;
+}
+
+/* ---------- Alto contraste ---------- */
+html[data-theme='contrast'] {
+  --t-bg: #000000;
+  --t-surface: #000000;
+  --t-text: #ffffff;
+  --t-link: #ffff00;
+  --t-border: #ffffff;
+  --t-focus: #ffff00;
+  --t-error: #ffff00;
+  --t-on-accent: #000000;
+  --t-accent: #ffff00;
+}
+
+html[data-theme],
+html[data-theme] body { background: var(--t-bg) !important; color: var(--t-text) !important; }
+
+html[data-theme] :where(body *):not(img, video, picture, svg, svg *) {
+  color: inherit !important;
+  background-color: transparent !important;
+  border-color: var(--t-border) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+html[data-theme] :where(body) ::placeholder { color: var(--t-text) !important; opacity: 0.85 !important; }
+
+/* Enlaces y controles de texto con color de acento. */
+html[data-theme] a,
+html[data-theme] .text-link,
+html[data-theme] .section-action,
+html[data-theme] .table-entry-button,
+html[data-theme] summary { color: var(--t-link) !important; }
+html[data-theme='contrast'] a { text-decoration: underline !important; }
+
+/* Estado actual: se marca con subrayado grueso, no solo con color (1.4.1). */
+html[data-theme] [aria-current='page'],
+html[data-theme] [aria-current='step'] { text-decoration: underline 3px !important; text-underline-offset: 6px; }
+html[data-theme] [aria-current='step'] { outline: 2px solid var(--t-accent) !important; }
+
+/* Mensajes de error y alertas. */
+html[data-theme] .module-error,
+html[data-theme] .module-status--error,
+html[data-theme] .tramite-error-summary,
+html[data-theme] .assistant-voice-error,
+html[data-theme] .phishing-banner h2,
+html[data-theme] .module-hazard { color: var(--t-error) !important; }
+html[data-theme] [aria-invalid='true'] { border-color: var(--t-error) !important; }
+
+/* Botones principales: fondo de acento con texto oscuro. */
+html[data-theme] .module-button:not(.module-button--secondary):not(.module-button--danger):not(:disabled),
+html[data-theme] .home-button:not(.home-button--light),
+html[data-theme] .navigation-link--primary,
+html[data-theme] .library-primary,
+html[data-theme] .speech-toggle[aria-pressed='true'],
+html[data-theme] .braille-dot[aria-pressed='true'],
+html[data-theme] .braille-cell-dot.is-on,
+html[data-theme] .tramite-progress .is-current .tramite-progress-number,
+html[data-theme] .tramite-progress .is-done .tramite-progress-number,
+html[data-theme] .a11y-trigger[aria-expanded='true'] {
+  background-color: var(--t-accent) !important;
+  color: var(--t-on-accent) !important;
+  border-color: var(--t-accent) !important;
+}
+html[data-theme] button,
+html[data-theme] .module-button,
+html[data-theme] input:not([type='checkbox']):not([type='radio']):not([type='range']),
+html[data-theme] select,
+html[data-theme] textarea { border-width: 2px; border-style: solid; }
+html[data-theme] :disabled { opacity: 0.75; }
+html[data-theme] input,
+html[data-theme] select,
+html[data-theme] textarea { accent-color: var(--t-accent); }
+html[data-theme] select option { background-color: var(--t-surface) !important; color: var(--t-text) !important; }
+
+/* Superficies flotantes o superpuestas a imágenes: necesitan un fondo opaco. */
+html[data-theme] dialog,
+html[data-theme] .skip-link,
+html[data-theme] .profile-dropdown,
+html[data-theme] .speech-edge-tab,
+html[data-theme] .assistant-launcher,
+html[data-theme] .assistant-voice-error:not(:empty),
+html[data-theme] .shortcut,
+html[data-theme] .carousel-controls,
+html[data-theme] .brand-link { background-color: var(--t-surface) !important; }
+html[data-theme] .assistant-launcher,
+html[data-theme] .speech-edge-tab { border: 2px solid var(--t-border) !important; }
+html[data-theme] dialog::backdrop { background: rgb(0 0 0 / 70%); }
+html[data-theme] .hero-shade { background-color: rgb(0 0 0 / 68%) !important; }
+/* El logotipo es oscuro sobre transparente: se conserva sobre una placa clara. */
+html[data-theme] .brand-link { background-color: #ffffff !important; padding: 4px 8px; border-radius: 4px; }
+
+/* Foco visible grueso (2.4.7 / 2.4.13) con color propio del tema. */
+html[data-theme] :focus-visible,
+html[data-theme] .academic-main:focus-visible,
+html[data-theme] .module-card:focus {
+  outline: 4px solid var(--t-focus) !important;
+  outline-offset: 3px !important;
+}

@@ -1,0 +1,17 @@
+.a11y-trigger { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 2px solid #196a44; border-radius: 6px; background: #fff; color: #196a44; cursor: pointer; }
+.a11y-trigger:hover, .a11y-trigger[aria-expanded='true'] { background: #e6f6ef; }
+.a11y-panel { position: fixed; inset: 16px 8px 16px auto; width: min(400px, calc(100vw - 16px)); height: fit-content; max-height: calc(100dvh - 32px); margin: auto 0; padding: 20px; border: 1px solid #a7b4c2; border-radius: 6px; background: #fff; color: #26313d; overflow: auto; box-shadow: 0 8px 32px rgb(0 0 0 / 16%); }
+.a11y-panel::backdrop { background: rgb(0 0 0 / 35%); }
+.a11y-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.a11y-panel-heading h2 { margin: 0; font-size: 20px; line-height: 1.5; font-weight: 700; }
+.a11y-panel-help { margin: 8px 0 16px; font-size: 14px; line-height: 1.6; color: #46586b; }
+.a11y-group { display: grid; gap: 8px; min-width: 0; margin: 0 0 18px; padding: 0; border: 0; }
+.a11y-group legend { padding: 0; margin-bottom: 8px; font-size: 16px; font-weight: 700; }
+.a11y-option { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; border: 1px solid #c3ccd5; border-radius: 4px; font-size: 15px; line-height: 1.4; cursor: pointer; }
+.a11y-option:has(input:checked) { border-color: #196a44; background: #ebf7f1; font-weight: 700; }
+.a11y-option input { width: 22px; height: 22px; margin: 0; flex-shrink: 0; accent-color: #196a44; }
+.a11y-hint { margin: 0; font-size: 13px; line-height: 1.6; color: #46586b; }
+.a11y-actions { display: grid; gap: 8px; }
+.a11y-reset { color: #26313d; }
+.a11y-status { margin: 14px 0 0; font-size: 14px; line-height: 1.6; }
+.a11y-status:empty { margin: 0; }

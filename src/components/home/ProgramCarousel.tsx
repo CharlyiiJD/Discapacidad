@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
+import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { A11y, Pagination } from 'swiper/modules'
 import type SwiperCore from 'swiper'
@@ -34,16 +35,7 @@ const programs = [
 
 export default function ProgramCarousel() {
   const swiperRef = useRef<SwiperCore | null>(null)
-  const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const update = () => {
-      setReducedMotion(media.matches)
-    }
-    media.addEventListener('change', update)
-    return () => media.removeEventListener('change', update)
-  }, [])
+  const reducedMotion = useReducedMotion()
 
   return (
     <div

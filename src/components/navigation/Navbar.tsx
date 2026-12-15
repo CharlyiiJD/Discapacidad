@@ -3,6 +3,7 @@ import { navigationItems } from './navigation'
 import './Navbar.css'
 import { useAuth } from '../../context/auth-context'
 import ProfileMenu from './ProfileMenu'
+import AccessibilityPanel from '../accessibility/AccessibilityPanel'
 
 type NavbarProps = {
   currentPage: string
@@ -39,6 +40,7 @@ export default function Navbar({ currentPage, authOpen }: NavbarProps) {
               </a>}
             </li>
           ))}
+          <li><AccessibilityPanel /></li>
         </ul>
       </nav>
     </header>

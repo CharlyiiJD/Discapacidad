@@ -165,7 +165,7 @@ try {
       await audit(page, `${hash} sin sesión ${width}`)
     }
     await open(page, 'accesibilidad', 'Accesibilidad')
-    await expect(page.locator('.module-hub a')).toHaveCount(4)
+    await expect(page.locator('.module-hub a')).toHaveCount(5)
     await audit(page, `accesibilidad ${width}`)
     assert.deepEqual(guest.errors, [])
     await guest.context.close()

@@ -15,6 +15,11 @@ export const navigationItems = [
     accessibleLabel: 'Servicios, bot\u00f3n para ir a la secci\u00f3n de servicios',
   },
   {
+    id: 'tramites',
+    label: 'Trámites',
+    accessibleLabel: 'Trámites, ir a solicitar una constancia de estudios',
+  },
+  {
     id: 'accesibilidad',
     label: 'Accesibilidad',
     accessibleLabel: 'Accesibilidad, bot\u00f3n para ir a la secci\u00f3n de accesibilidad',

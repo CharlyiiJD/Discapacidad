@@ -8,6 +8,7 @@ const emptyAction = (name: Extract<AssistantAction, { arguments: Record<string, 
 const login: Option = { label: 'el inicio de sesión', action: emptyAction('open_login'), aliases: /\b(login|log in|iniciar sesion|inicia sesion|inicie sesion|inicio de sesion|inicio sesion|ingresar|identificarme|entrar a mi cuenta|acceder a mi cuenta|formulario de acceso)\b/ }
 const registration: Option = { label: 'el registro', action: emptyAction('open_registration'), aliases: /\b(registro|registrarme|registrar(?:me)?|registrate|crear (?:una |mi )?cuenta|creacion de cuenta|crear (?:un )?usuario|soy nuevo)\b/ }
 const academic = (section: 'mis-cursos' | 'mis-notas' | 'mi-horario' | 'mis-creditos' | 'matricula', label: string, aliases: RegExp): Option => ({ label, aliases, action: { name: 'open_academic_section', arguments: { section } } })
+const displayPanel: Option = { label: 'Panel de accesibilidad', action: emptyAction('open_accessibility_panel'), aliases: /\b((?:panel|ajustes|opciones|configuracion) de (?:la )?accesibilidad|alto contraste|modo oscuro|tema oscuro|tamano de (?:la )?letra|(?:agranda|agrandar|aumenta|aumentar) (?:la )?letra|letra mas grande|(?:reducir|reduce) (?:las )?animaciones)\b/ }
 const sections: Option[] = ([
   ['programas', 'Programas', /\b(programas?|carreras? universitarias?|nuestros programas)\b/],
   ['comunidad', 'Comunidad', /\b(comunidad universitaria|nuestra comunidad|comunidad)\b/],
@@ -23,9 +24,12 @@ const sections: Option[] = ([
   ['preguntas-frecuentes', 'Preguntas frecuentes', /\b(preguntas frecuentes|preguntas comunes|faq)\b/],
   ['alertas-phishing', 'Alertas de phishing', /\b(alertas? de phishing|notificaciones? de phishing)\b/],
   ['comunicados-publicados', 'Comunicados publicados', /\b(comunicados publicados)\b/],
+  ['atajos-teclado', 'Atajos de teclado', /\b(atajos?(?: (?:de|del) teclado)?|teclas rapidas|combinaciones de teclas)\b/],
+  ['criterios-wcag', 'Criterios WCAG', /\b(wcag|criterios de accesibilidad|pautas de accesibilidad)\b/],
+  ['teclado-braille', 'Teclado Braille', /\b(teclado (?:en )?braille|escribir (?:en|con) braille)\b/],
 ] as const).map(([section, label, aliases]) => ({ label, aliases, action: { name: 'navigate_to_section', arguments: { section } } }))
 const targets: Option[] = [
-  login, registration,
+  login, registration, displayPanel,
   academic('mis-cursos', 'Mis cursos', /\b(cursos?|asignaturas?)\b/),
   academic('mis-notas', 'Mis notas', /\b(notas?|calificaciones?|consolidados?|resultados academicos)\b/),
   academic('mi-horario', 'Mi horario', /\b(horarios?|clases de hoy|horas de clase)\b/),
@@ -35,12 +39,13 @@ const targets: Option[] = [
     ['inicio', 'Inicio', /\binicio\b(?! (?:de )?sesion)|\b(pagina principal|portada|home)\b/],
     ['biblioteca', 'Biblioteca', /\b(biblioteca|libros?|materiales?|pdfs?)\b/],
     ['servicios', 'Servicios', /\b(servicios?)\b/],
-    ['accesibilidad', 'Accesibilidad y ayuda', /\b(accesibilidad|ayuda(?! tecnologica)|soporte(?! tecnologico| tecnico))\b/],
+    ['accesibilidad', 'Accesibilidad y ayuda', /\b((?<!(?:panel|ajustes|opciones|configuracion) de (?:la )?)accesibilidad|ayuda(?! tecnologica)|soporte(?! tecnologico| tecnico))\b/],
     ['contacto', 'Contacto', /\b(contacto|contactar|formulario de contacto)\b/],
     ['comunicados', 'Comunicados', /\b(comunicados?|avisos?|anuncios?|alertas?|phishing)\b/],
     ['orientacion', 'Orientación en el campus', /\b(orientacion en el campus|rutas?|como llego|como llegar|mapa del campus|guia por el campus)\b/],
     ['barreras', 'Reporte de barreras', /\b(barreras?|reportar (?:un |una )?(?:problema|barrera|obstaculo)|obstaculos?)\b/],
-    ['ajustes', 'Ajustes razonables', /\b(ajustes? razonables?|adaptaciones|tiempo adicional|braille|examen digital)\b/],
+    ['ajustes', 'Ajustes razonables', /\b(ajustes? razonables?|adaptaciones|tiempo adicional|(?<!teclado (?:en )?|escribir (?:en|con) )braille|examen digital)\b/],
+    ['tramites', 'Trámites', /\b(tramites?|constancias?(?! de (?:los )?(?:ajustes?|matricula))(?: de estudios?)?|certificado de estudios)\b/],
   ] as const).map(([page, label, aliases]): Option => ({ label, aliases, action: { name: 'navigate_to_page', arguments: { page } } })),
 ]
 const response = (message: string, state: LocalCommandState = {}): Interpretation => ({ reply: { message, action: null }, state })
@@ -70,6 +75,7 @@ export function interpretLocalCommand(raw: string, page: string, state: LocalCom
   if (/\b(silencia|silenciar|quita el sonido|sin voz|sin sonido)\b/.test(text) || /\b(apaga|apagar|desactiva|desactivar)\b.*\b(voz|sonido|respuestas habladas)\b/.test(text)) return perform(emptyAction('mute_voice'))
   if (/\b(activa|activar|habilita|habilitar|enciende|encender)\b.*\b(voz|sonido|respuestas habladas)\b/.test(text)) return perform(emptyAction('unmute_voice'))
   const closing = /\b(cierra|cerrar|cierres|cerrarme|cerrarlo|salir (?:de|del)|salirme (?:de|del)|quita|quitar|oculta|ocultar|cancelar)\b/.test(text)
+  if (closing && /\bpanel de (?:la )?accesibilidad\b/.test(text)) return perform(emptyAction('close_accessibility_panel'))
   const formWords = /\b(modal|ventana|formulario|pantalla|seccion|registro|login)\b/.test(text)
   if (closing && formWords && (registration.aliases.test(text) || login.aliases.test(text) || /\b(modal|ventana|formulario)\b/.test(text))) {
     const register = registration.aliases.test(text), signIn = login.aliases.test(text)
@@ -112,7 +118,7 @@ export function interpretLocalCommand(raw: string, page: string, state: LocalCom
   }
   if (/\b(explica|explicame|errores?|campos|que datos|que debo (?:escribir|rellenar)|contrasenas no coinciden)\b/.test(text)) return perform(emptyAction('explain_form'))
   if (/\b(donde estoy|que pagina|que seccion estoy|ubicacion actual)\b/.test(text)) return perform(emptyAction('get_current_page_info'))
-  if (/\b(que (?:puedo (?:pedir|decir)|comandos)|que puedes hacer|como funcionas)\b/.test(text)) return response('Puedes abrir o cerrar registro e inicio de sesión, navegar a biblioteca, servicios o contacto, consultar cursos, notas, créditos y horario, cerrar sesión, leer esta sección o moverte al siguiente campo. Para detenerme, di apaga el micrófono o pulsa Alt, Mayúsculas y V. Si no entiendo una frase, te pediré reformularla.')
+  if (/\b(que (?:puedo (?:pedir|decir)|comandos)|que puedes hacer|como funcionas)\b/.test(text)) return response('Puedes abrir o cerrar registro e inicio de sesión, navegar a biblioteca, servicios, trámites o contacto, abrir el panel de accesibilidad, los atajos de teclado o el teclado Braille, consultar cursos, notas, créditos y horario, cerrar sesión, leer esta sección o moverte al siguiente campo. Para detenerme, di apaga el micrófono o pulsa Alt, Mayúsculas y V. Si no entiendo una frase, te pediré reformularla.')
   if (/^(hola|buenos dias|buenas tardes|buenas noches|gracias)$/.test(text)) return response('¿Qué sección quieres abrir o consultar?')
 
   const sectionMatches = sections.filter((option) => option.aliases.test(text))
@@ -120,6 +126,7 @@ export function interpretLocalCommand(raw: string, page: string, state: LocalCom
     programas: 'inicio', comunidad: 'inicio', noticias: 'inicio', eventos: 'inicio',
     'orientacion-academica': 'servicios', becas: 'servicios', 'apoyo-estudiantes': 'servicios', 'soporte-tecnologico': 'servicios', 'atencion-consultas': 'servicios',
     'herramientas-accesibles': 'accesibilidad', 'recursos-accesibles': 'accesibilidad', 'preguntas-frecuentes': 'accesibilidad', 'alertas-phishing': 'comunicados', 'comunicados-publicados': 'comunicados',
+    'atajos-teclado': 'accesibilidad', 'criterios-wcag': 'accesibilidad', 'teclado-braille': 'tramites',
   }
   const parentPages = new Set(sectionMatches.flatMap((option) => option.action.name === 'navigate_to_section' ? [sectionParents[option.action.arguments.section]] : []))
   const matches = [...sectionMatches, ...targets.filter((option) => option.aliases.test(text) && !(option.action.name === 'navigate_to_page' && parentPages.has(option.action.arguments.page)))]

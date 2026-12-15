@@ -30,3 +30,9 @@
   .service-list { grid-template-columns: 1fr; }
   .service-item { gap: 14px; padding-block: 20px; }
 }
+.accessibility-reference { margin-bottom: 48px; display: grid; gap: 16px; }
+.accessibility-reference .module-table th[scope='row'] { white-space: nowrap; }
+.shortcut-table kbd { display: inline-block; min-width: 1.6em; padding: 0 6px; border: 1px solid #6b7886; border-radius: 3px; background: #f0f3f7; font-family: inherit; font-weight: 700; text-align: center; }
+@media (max-width: 600px) { .accessibility-reference .module-table th[scope='row'] { white-space: normal; } }
+.accessibility-reference .module-table-wrap:focus-visible { outline: 3px solid #196a44; outline-offset: 3px; }
+@media (max-width: 600px) { .accessibility-reference .module-table { min-width: 560px; } .accessibility-reference .module-table th, .accessibility-reference .module-table td { padding: 10px 12px; } }

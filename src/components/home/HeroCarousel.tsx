@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
+import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { A11y } from 'swiper/modules'
 import type SwiperCore from 'swiper'
@@ -35,16 +36,7 @@ const slides = [
 
 export default function HeroCarousel() {
   const swiperRef = useRef<SwiperCore | null>(null)
-  const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const onChange = () => {
-      setReducedMotion(media.matches)
-    }
-    media.addEventListener('change', onChange)
-    return () => media.removeEventListener('change', onChange)
-  }, [])
+  const reducedMotion = useReducedMotion()
 
   return (
     <section
