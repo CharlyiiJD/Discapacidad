@@ -41,8 +41,8 @@ const shortcuts = [
   { keys: ['Alt', 'Mayús', 'L'], action: 'Abrir el panel de lectura asistida y activar o desactivar la lectura.' },
   { keys: ['Alt', 'Mayús', 'V'], action: 'Activar o detener el asistente de voz.' },
   { keys: ['Escape'], action: 'Cerrar el diálogo o panel abierto; el foco vuelve al botón que lo abrió.' },
-  { keys: ['Enter'], action: 'Activar enlaces y botones; enviar el paso actual del trámite.' },
-  { keys: ['Espacio'], action: 'Activar botones, marcar casillas y conmutadores.' },
+  { keys: ['Enter'], action: 'Activar enlaces y botones, marcar casillas, conmutadores y opciones, y abrir listas desplegables. En un campo de texto, continúa al siguiente paso del trámite.' },
+  { keys: ['Espacio'], action: 'Activar botones, marcar casillas, conmutadores y opciones, igual que Enter.' },
   { keys: ['Flechas'], action: 'Cambiar de opción en grupos de botones de opción y listas desplegables.' },
   { keys: ['F', 'D', 'S', 'J', 'K', 'L'], action: 'Dentro del teclado Braille virtual: puntos 1 a 6. Púlsalos a la vez y suéltalos para escribir; Espacio y Retroceso también funcionan.' },
 ]
